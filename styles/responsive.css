@@ -1,13 +1,4 @@
 @media screen and (max-width: 1550px) {
-  .service-box__icon {
-    margin-right: 1.5rem;
-  }
-  .service-box__text__title {
-    font-size: 3rem;
-  }
-  .service-box__text__descripton {
-    font-size: 1.8rem;
-  }
   .product {
     flex-direction: column;
   }
@@ -36,12 +27,6 @@
   }
 }
 @media screen and (max-width: 1200px) {
-  .service-box {
-    margin-bottom: 5rem;
-  }
-  .service-box:last-child {
-    margin-bottom: 0;
-  }
   .product-card__box {
     margin-bottom: 8rem;
   }
@@ -117,9 +102,6 @@
   }
 }
 @media screen and (max-width: 768px) {
-  .service-box {
-    margin: 0 auto 5rem auto;
-  }
   .product-card {
     justify-content: center;
     gap: 3rem;
@@ -261,12 +243,6 @@
   }
 }
 @media screen and (max-width: 365px) {
-  .service-box__text__title {
-    font-size: 2.8rem;
-  }
-  .service-box__text__descripton {
-    font-size: 1.6rem;
-  }
   .product-title {
     font-size: 3rem;
     margin-bottom: 1rem;
@@ -394,5 +370,38 @@ Header
   }
   .header-content-box {
     width: 100%;
+  }
+}
+
+/*
+--------
+Services
+--------
+*/
+@media screen and (max-width: 1200px) {
+  .services {
+    gap: 1.6rem;
+  }
+  .service-box {
+    padding: 3.2rem 2rem 2.8rem;
+  }
+}
+@media screen and (max-width: 768px) {
+  .services {
+    grid-template-columns: 1fr;
+  }
+  .service-box {
+    flex-direction: row;
+    gap: 1.8rem;
+    padding: 2.4rem;
+    text-align: left;
+  }
+  .service-box__icon {
+    width: 7rem;
+    height: 7rem;
+  }
+  .service-box__icon img {
+    width: 4rem;
+    height: 4rem;
   }
 }
