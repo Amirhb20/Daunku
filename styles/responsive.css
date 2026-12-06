@@ -1,13 +1,4 @@
 @media screen and (max-width: 1550px) {
-  .header {
-    min-height: 89rem;
-  }
-  .header-content__title {
-    font-size: 4.5rem;
-  }
-  .header-content {
-    margin-top: 6rem;
-  }
   .service-box__icon {
     margin-right: 1.5rem;
   }
@@ -45,23 +36,6 @@
   }
 }
 @media screen and (max-width: 1200px) {
-  .header {
-    min-height: 86rem;
-  }
-  .header-content {
-    margin-top: 7rem;
-  }
-  .infos {
-    display: none;
-  }
-  .header-content__caption {
-    margin-top: 1rem;
-    margin-bottom: 2rem;
-    font-size: 2rem;
-  }
-  .list__item {
-    margin-right: 6rem;
-  }
   .service-box {
     margin-bottom: 5rem;
   }
@@ -106,46 +80,6 @@
   }
 }
 @media screen and (max-width: 992px) {
-  .header {
-    min-height: 90rem;
-    mask-image: none;
-    background-position: left center;
-  }
-  .header-content__title {
-    font-size: 4rem;
-  }
-  .header-content__caption {
-    margin-top: 2rem;
-    margin-bottom: 3rem;
-  }
-  .header-content-box {
-    width: 42rem;
-  }
-  .list {
-    display: flex;
-    position: absolute;
-    top: 100%;
-    background: rgba(42, 54, 70, 0.6);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    width: 100%;
-    flex-direction: column;
-    border-radius: 0.5rem;
-    height: 0;
-    overflow: hidden;
-    transition: all 0.2s ease-in;
-  }
-  .list--show {
-    height: 24rem;
-    overflow: visible;
-  }
-  .list__item {
-    margin-right: 0;
-    margin-bottom: 2rem;
-  }
-  .list__item:first-child {
-    margin-top: 2rem;
-  }
   .product-title {
     margin-bottom: 2rem;
   }
@@ -183,25 +117,6 @@
   }
 }
 @media screen and (max-width: 768px) {
-  .header-content__title {
-    font-size: 3.5rem;
-  }
-  .header-content__title {
-    font-size: 3rem;
-  }
-  .header-content__caption {
-    font-size: 1.8rem;
-  }
-  .header-content-box {
-    width: 35rem;
-  }
-  .header-content__caption {
-    margin-top: 4rem;
-    margin-bottom: 5rem;
-  }
-  .nav-toggle__icon {
-    display: flex;
-  }
   .service-box {
     margin: 0 auto 5rem auto;
   }
@@ -258,16 +173,6 @@
 }
 
 @media screen and (max-width: 576px) {
-  .header {
-    min-height: 115rem;
-  }
-  .header-content-box {
-    width: 39rem;
-  }
-  .header-content__caption {
-    margin-top: 3rem;
-    margin-bottom: 3rem;
-  }
   .product-title {
     font-size: 4.5rem;
   }
@@ -319,15 +224,6 @@
   }
 }
 @media screen and (max-width: 440px) {
-  .header-content__title {
-    font-size: 2.8rem;
-  }
-  .header-content-box {
-    width: 35rem;
-  }
-  .header-content__caption {
-    margin-bottom: 2rem;
-  }
   .title-1 {
     left: 8rem;
     bottom: 12rem;
@@ -365,24 +261,6 @@
   }
 }
 @media screen and (max-width: 365px) {
-  .header-content__title {
-    font-size: 2.6rem;
-  }
-  .header-content__caption {
-    font-size: 1.6rem;
-    margin-top: 1rem;
-    margin-bottom: 2rem;
-  }
-  .header-content-box {
-    width: 32rem;
-  }
-  .header-content-box {
-    width: 30rem;
-  }
-  .header-content-box__icon {
-    width: 3rem;
-    height: 3rem;
-  }
   .service-box__text__title {
     font-size: 2.8rem;
   }
@@ -416,5 +294,105 @@
   }
   .reference-photo {
     margin-top: 5rem;
+  }
+}
+
+/*
+-------
+Header
+-------
+*/
+@media screen and (max-width: 992px) {
+  .header {
+    height: 86rem;
+  }
+  .header__scene {
+    bottom: 0;
+    width: max(100%, 87rem);
+    -webkit-mask-image: linear-gradient(transparent, #000 28%);
+    mask-image: linear-gradient(transparent, #000 28%);
+  }
+  .nav-toggle__icon {
+    display: flex;
+  }
+  .list {
+    position: absolute;
+    top: calc(100% + 1rem);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.6rem;
+    padding: 2rem;
+    border-radius: 2rem;
+    background: rgba(38, 52, 74, 0.97);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-1rem);
+    transition: all 0.25s ease;
+  }
+  .list--show {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  .featured {
+    right: 2.4rem;
+    bottom: 2.4rem;
+  }
+  .hotspot,
+  .featured {
+    display: none;
+  }
+  .header-content {
+    top: clamp(12.8rem, 15cqw, 15rem);
+    gap: clamp(2.4rem, 3.6cqw, 3.6rem);
+  }
+}
+@media screen and (max-width: 576px) {
+  .header {
+    height: 81.6rem;
+  }
+  .header__scene {
+    left: auto;
+    right: -4%;
+    width: 62.5rem;
+    transform: none;
+  }
+  .nav {
+    top: 1.6rem;
+    left: 1.6rem;
+    right: 1.6rem;
+    padding: 0 0.6rem 0 1.4rem;
+  }
+  .nav-logo__img {
+    width: 2.8rem;
+  }
+  .nav-logo-title {
+    font-size: 2.1rem;
+  }
+  .nav-actions {
+    gap: 0.6rem;
+  }
+  .header-content {
+    top: clamp(11.6rem, 30cqw, 14rem);
+    gap: clamp(2.8rem, 8cqw, 3.6rem);
+  }
+  .header-content__eyebrow {
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+  }
+  .header-content__title {
+    font-size: clamp(3.2rem, 10.2vw, 4rem);
+  }
+  .header-content__caption {
+    font-size: 1.5rem;
+  }
+  .header-btn {
+    padding: 1.3rem 2rem;
+    font-size: 1.4rem;
+  }
+  .header-content-box {
+    width: 100%;
   }
 }

@@ -1,6 +1,5 @@
 "use strict";
-const navToggleIcon = document.querySelector(".nav-toggle__icon ");
-const infos = document.querySelectorAll(".info");
+const navToggleIcon = document.querySelector(".nav-toggle__icon");
 const images = document.querySelectorAll(".reference__img");
 const aboutSection = document.querySelector(".reference-photo");
 const list = document.querySelector(".list");
@@ -13,22 +12,91 @@ const menuListItems = document.querySelectorAll(".list__item");
 const sections = document.querySelectorAll("main > section");
 const cartTotalPriceEl = document.querySelector(".cardtab-total__price");
 
-navToggleIcon.addEventListener("click", function () {
-  navToggleIcon.classList.toggle("nav-toggle__icon--open");
-  list.classList.toggle("list--show");
+// ===== Header: mobile menu =====
+function setMenu(open) {
+  navToggleIcon.classList.toggle("nav-toggle__icon--open", open);
+  list.classList.toggle("list--show", open);
+  navToggleIcon.setAttribute("aria-expanded", open);
+}
+navToggleIcon.addEventListener("click", () => {
+  setMenu(!list.classList.contains("list--show"));
 });
-infos.forEach((info) => {
-  const icon = info.querySelector(".info-icon");
-  const box = info.querySelector(".info-box");
+list.addEventListener("click", () => setMenu(false));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") setMenu(false);
+});
 
-  icon.addEventListener("click", () => {
-    infos.forEach((item) => {
-      item.querySelector(".info-box").classList.remove("info-box--active");
+// ===== Header: hotspots and featured card =====
+const hotspots = document.querySelectorAll(".hotspot");
+const featuredCard = document.querySelector(".featured");
+const featuredName = document.querySelector(".featured__name");
+const featuredPrice = document.querySelector(".featured__price");
+const featuredAdd = document.querySelector(".featured__add");
+
+hotspots.forEach((spot) => {
+  spot.addEventListener("click", () => {
+    hotspots.forEach((item) => {
+      const active = item === spot;
+      item.classList.toggle("hotspot--active", active);
+      item.setAttribute("aria-pressed", active);
     });
-
-    box.classList.add("info-box--active");
+    featuredCard.classList.remove("is-changing");
+    void featuredCard.offsetWidth;
+    featuredCard.classList.add("is-changing");
+    featuredName.textContent = spot.dataset.name;
+    featuredPrice.textContent = `$${spot.dataset.price}`;
   });
 });
+
+featuredAdd.addEventListener("click", () => {
+  const { name, price, img } =
+    document.querySelector(".hotspot--active").dataset;
+  const exist = window.cart.find((item) => item.title === name);
+
+  if (exist) exist.qty++;
+  else window.cart.push({ title: name, price: Number(price), img, qty: 1 });
+
+  renderAndSave();
+  cardtab.classList.add("cardtab--show");
+});
+
+// ===== Header: signup note =====
+const signupNote = document.querySelector(".signup-note");
+document.querySelectorAll(".js-signup").forEach((btn) => {
+  btn.addEventListener("click", () => signupNote.showModal());
+});
+
+// ===== Header: search products =====
+const searchForm = document.querySelector(".header-content-box");
+const searchInput = document.querySelector(".header-content-box__input");
+const productCards = document.querySelectorAll(".product-card__box");
+const searchEmpty = document.createElement("p");
+searchEmpty.className = "search-empty";
+searchEmpty.setAttribute("role", "status");
+searchEmpty.hidden = true;
+document.querySelector(".product-card-wrapper").append(searchEmpty);
+
+function filterProducts() {
+  const query = searchInput.value.trim().toLowerCase();
+  let found = 0;
+
+  productCards.forEach((card) => {
+    const title = card.querySelector(".product-card__box__title").textContent;
+    card.hidden = !title.toLowerCase().includes(query);
+    if (!card.hidden) found++;
+  });
+
+  searchEmpty.hidden = found > 0;
+  searchEmpty.textContent = found ? "" : `No plant found for "${query}".`;
+}
+
+searchInput.addEventListener("input", filterProducts);
+searchForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  filterProducts();
+  document.querySelector(".shop").scrollIntoView({ behavior: "smooth" });
+});
+
 // فعال بودن آیتم اول
 images[0].classList.add("active");
 
@@ -348,7 +416,9 @@ menuListItems.forEach((menuListItem) => {
     menuListItem.classList.add("list__item--active");
 
     let sectionId = menuListItem.getAttribute("data-section");
-    let sectionOffserTop = document.querySelector(`.${sectionId}`).offsetTop;
+    let sectionOffserTop = sectionId
+      ? document.querySelector(`.${sectionId}`).offsetTop
+      : 150;
 
     window.scrollTo({
       top: sectionOffserTop - 150,
