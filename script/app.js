@@ -91,13 +91,14 @@ searchForm.addEventListener("submit", (e) => {
   document.querySelector(".shop").scrollIntoView({ behavior: "smooth" });
 });
 
-// فعال بودن آیتم اول
-images[0].classList.add("active");
-
-images.forEach((img) => {
-  img.addEventListener("click", () => {
-    images.forEach((item) => item.classList.remove("active"));
-    img.classList.add("active");
+// ===== Reference: expanding panels =====
+aboutSection.addEventListener("click", (e) => {
+  const panel = e.target.closest(".reference__img");
+  if (!panel || panel.classList.contains("active")) return;
+  images.forEach((item) => {
+    const isActive = item === panel;
+    item.classList.toggle("active", isActive);
+    item.setAttribute("aria-expanded", isActive);
   });
 });
 
@@ -387,18 +388,6 @@ function updateTotalPrice(cartData) {
 
   cartTotalPriceEl.innerText = `$${total.toFixed(2)}`;
 }
-
-// فعال بودن آیتم اول
-images[0].classList.add("active");
-
-images.forEach((img) => {
-  img.addEventListener("click", () => {
-    images.forEach((item) => item.classList.remove("active"));
-    img.classList.add("active");
-  });
-});
-
-observer.observe(aboutSection);
 
 //scrool section
 menuListItems.forEach((menuListItem) => {
