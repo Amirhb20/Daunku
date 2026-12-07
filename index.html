@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Daunku</title>
     <link rel="icon" type="image/png" href="./images/tabler_plant-2.png" />
+    <link rel="stylesheet" href="styles/reset.css" />
+    <link rel="stylesheet" href="styles/grid.css" />
+    <link rel="stylesheet" href="styles/fonts.css" />
     <link rel="stylesheet" href="styles/app.css" />
     <link rel="stylesheet" href="styles/responsive.css" />
   </head>
@@ -12,7 +15,13 @@
     <!-- Header -->
     <header class="header">
       <div class="header__scene">
-        <img src="./images/living-room-1500.png" alt="" class="header__photo" />
+        <img
+          src="./images/living-room-1500.webp"
+          alt=""
+          class="header__photo"
+          fetchpriority="high"
+          decoding="async"
+        />
         <button
           type="button"
           class="hotspot hotspot--lily"
@@ -27,24 +36,24 @@
         <button
           type="button"
           class="hotspot hotspot--succulent"
-          data-name="Succulent"
+          data-name="Snake Plant"
           data-price="20.00"
           data-img="./images/snake-plant.png"
-          aria-label="Show Succulent"
+          aria-label="Show Snake Plant"
           aria-pressed="false"
         >
-          <span class="hotspot__tag"><b>Succulent</b> $20.00</span>
+          <span class="hotspot__tag"><b>Snake Plant</b> $20.00</span>
         </button>
         <button
           type="button"
           class="hotspot hotspot--dracaena hotspot--active"
-          data-name="Dracaena Fragrans"
+          data-name="Philodendron"
           data-price="65.00"
           data-img="./images/plant.png"
-          aria-label="Show Dracaena Fragrans"
+          aria-label="Show Philodendron"
           aria-pressed="true"
         >
-          <span class="hotspot__tag"><b>Dracaena Fragrans</b> $65.00</span>
+          <span class="hotspot__tag"><b>Philodendron</b> $65.00</span>
         </button>
       </div>
 
@@ -170,7 +179,7 @@
       <div class="featured">
         <div class="featured__body" aria-live="polite">
           <p class="featured__label">Featured</p>
-          <p class="featured__name">Dracaena Fragrans</p>
+          <p class="featured__name">Philodendron</p>
           <p class="featured__price">$65.00</p>
         </div>
         <button type="button" class="featured__add" aria-label="Add to cart">
@@ -246,23 +255,6 @@
           <div class="product">
             <div class="product-content">
               <h2 class="product-title">Best Seller Product</h2>
-              <div class="product-cpation">
-                <a href="#" class="product-cpation__text">See all colection</a>
-                <svg
-                  width="24"
-                  height="21"
-                  viewBox="0 0 24 21"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M0 10.5019C0 10.1041 0.158036 9.72254 0.43934 9.44124C0.720645 9.15993 1.10218 9.0019 1.5 9.0019H18.879L12.438 2.5639C12.1563 2.28224 11.9981 1.90022 11.9981 1.5019C11.9981 1.10357 12.1563 0.721555 12.438 0.439895C12.7197 0.158235 13.1017 0 13.5 0C13.8983 0 14.2803 0.158235 14.562 0.439895L23.562 9.4399C23.7017 9.57923 23.8125 9.74476 23.8881 9.92699C23.9638 10.1092 24.0027 10.3046 24.0027 10.5019C24.0027 10.6992 23.9638 10.8946 23.8881 11.0768C23.8125 11.259 23.7017 11.4246 23.562 11.5639L14.562 20.5639C14.2803 20.8456 13.8983 21.0038 13.5 21.0038C13.1017 21.0038 12.7197 20.8456 12.438 20.5639C12.1563 20.2822 11.9981 19.9002 11.9981 19.5019C11.9981 19.1036 12.1563 18.7216 12.438 18.4399L18.879 12.0019H1.5C1.10218 12.0019 0.720645 11.8439 0.43934 11.5626C0.158036 11.2813 0 10.8997 0 10.5019Z"
-                    fill="#4F4F4F"
-                  />
-                </svg>
-              </div>
             </div>
             <div class="product-card-wrapper">
               <div class="product-card">
@@ -270,12 +262,12 @@
                   <div class="product-card__box__photo">
                     <img
                       src="./images/plant.png"
-                      alt="plant"
+                      alt="Philodendron in a terracotta pot"
                       class="product-card__box__img"
                     />
                   </div>
                   <div class="product-card__box__content">
-                    <h4 class="product-card__box__title">Cammile</h4>
+                    <h4 class="product-card__box__title">Philodendron</h4>
                     <div class="product-card__box__icon">
                       <svg
                         width="20"
@@ -375,12 +367,12 @@
                   <div class="product-card__box__photo">
                     <img
                       src="./images/peace-lily-plant.png"
-                      alt="plant"
+                      alt="Peace lily in a terracotta pot"
                       class="product-card__box__img"
                     />
                   </div>
                   <div class="product-card__box__content">
-                    <h4 class="product-card__box__title">peace lily</h4>
+                    <h4 class="product-card__box__title">Peace Lily</h4>
                     <div class="product-card__box__icon">
                       <svg
                         width="20"
@@ -480,12 +472,12 @@
                   <div class="product-card__box__photo">
                     <img
                       src="./images/snake-plant.png"
-                      alt="plant"
+                      alt="Snake plant in a ribbed terracotta pot"
                       class="product-card__box__img"
                     />
                   </div>
                   <div class="product-card__box__content">
-                    <h4 class="product-card__box__title">snak plant</h4>
+                    <h4 class="product-card__box__title">Snake Plant</h4>
                     <div class="product-card__box__icon">
                       <svg
                         width="20"
@@ -583,6 +575,31 @@
                 </div>
               </div>
             </div>
+            <div class="product-cpation">
+              <button
+                type="button"
+                class="product-cpation__text product-cpation__btn"
+                aria-haspopup="dialog"
+                aria-controls="catalog"
+              >
+                See all collection
+                <svg
+                  width="24"
+                  height="21"
+                  viewBox="0 0 24 21"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M0 10.5019C0 10.1041 0.158036 9.72254 0.43934 9.44124C0.720645 9.15993 1.10218 9.0019 1.5 9.0019H18.879L12.438 2.5639C12.1563 2.28224 11.9981 1.90022 11.9981 1.5019C11.9981 1.10357 12.1563 0.721555 12.438 0.439895C12.7197 0.158235 13.1017 0 13.5 0C13.8983 0 14.2803 0.158235 14.562 0.439895L23.562 9.4399C23.7017 9.57923 23.8125 9.74476 23.8881 9.92699C23.9638 10.1092 24.0027 10.3046 24.0027 10.5019C24.0027 10.6992 23.9638 10.8946 23.8881 11.0768C23.8125 11.259 23.7017 11.4246 23.562 11.5639L14.562 20.5639C14.2803 20.8456 13.8983 21.0038 13.5 21.0038C13.1017 21.0038 12.7197 20.8456 12.438 20.5639C12.1563 20.2822 11.9981 19.9002 11.9981 19.5019C11.9981 19.1036 12.1563 18.7216 12.438 18.4399L18.879 12.0019H1.5C1.10218 12.0019 0.720645 11.8439 0.43934 11.5626C0.158036 11.2813 0 10.8997 0 10.5019Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -598,22 +615,31 @@
             <div class="reference-photo__right">
               <div class="reference__img">
                 <img
-                  src="./images/brown-sofa-wooden-table-living-room-interior-with-plant-concrete-wall.png"
+                  src="./images/brown-sofa-wooden-table-living-room-interior-with-plant-concrete-wall.webp"
                   alt="living room"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <h4 class="reference__img__title title-1">living room</h4>
               </div>
               <div class="reference__img">
                 <img
-                  src="./images/high-angle-desk-arrangement-with-plants.png"
+                  src="./images/high-angle-desk-arrangement-with-plants.webp"
                   alt=""
+                  loading="lazy"
+                  decoding="async"
                 />
                 <h4 class="reference__img__title title-2">home office</h4>
               </div>
             </div>
             <div class="reference-photo__left">
               <div class="reference__img">
-                <img src="./images/unsplash_MBsReSZ2WNM.png" alt="" />
+                <img
+                  src="./images/unsplash_MBsReSZ2WNM.webp"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
                 <h4 class="reference__img__title title-3">bed room</h4>
               </div>
             </div>
@@ -1013,9 +1039,11 @@
             <div class="col-12 col-xxl-6">
               <div class="Protect-photo">
                 <img
-                  src="./images/unsplash_sEApBUS4fIk.png"
+                  src="./images/unsplash_sEApBUS4fIk.webp"
                   class="Protect-photo__img"
                   alt="image"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>
@@ -1100,6 +1128,78 @@
         </div>
       </div>
     </footer>
+    <div
+      class="catalog"
+      id="catalog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="catalog-title"
+      hidden
+    >
+      <div class="catalog__backdrop" data-close></div>
+      <div class="catalog__panel">
+        <header class="catalog__head">
+          <div>
+            <h2 class="catalog__title" id="catalog-title">All plants</h2>
+            <p class="catalog__count" aria-live="polite"></p>
+          </div>
+          <button
+            type="button"
+            class="catalog__close"
+            aria-label="Close"
+            data-close
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </header>
+        <div class="catalog__filters" role="group" aria-label="Filter plants">
+          <button
+            type="button"
+            class="catalog__chip catalog__chip--active"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            class="catalog__chip"
+            data-filter="low-light"
+            aria-pressed="false"
+          >
+            Low light
+          </button>
+          <button
+            type="button"
+            class="catalog__chip"
+            data-filter="bright"
+            aria-pressed="false"
+          >
+            Bright light
+          </button>
+          <button
+            type="button"
+            class="catalog__chip"
+            data-filter="easy"
+            aria-pressed="false"
+          >
+            Easy care
+          </button>
+        </div>
+        <div class="catalog__grid"></div>
+      </div>
+    </div>
     <div class="cardtab">
       <div class="cardtab__wrapper">
         <div class="cardtab__head">

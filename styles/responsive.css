@@ -405,3 +405,66 @@ Services
     height: 4rem;
   }
 }
+
+/*
+-------
+Catalog
+-------
+*/
+@media screen and (max-width: 768px) {
+  .catalog__head {
+    padding: 2.4rem 2.4rem 1.2rem;
+  }
+  .catalog__filters {
+    padding: 0 2.4rem 2rem;
+  }
+  .catalog__grid {
+    padding: 0.4rem 2.4rem 2.4rem;
+  }
+}
+@media screen and (max-width: 576px) {
+  .catalog {
+    align-items: flex-end;
+    padding: 1.2rem 0 0;
+  }
+  .catalog__panel {
+    max-height: calc(100dvh - 1.2rem);
+    border-radius: 2.4rem 2.4rem 0 0;
+  }
+  .catalog__title {
+    font-size: 3.2rem;
+  }
+  .catalog__head {
+    padding: 2rem 1.6rem 1rem;
+  }
+  .catalog__filters {
+    flex-wrap: nowrap;
+    padding: 0 1.6rem 1.6rem;
+    overflow-x: auto;
+  }
+  .catalog__chip {
+    flex: none;
+  }
+  .catalog__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    padding: 0.4rem 1.6rem 2rem;
+  }
+  .catalog-card__photo {
+    height: 16rem;
+    padding: 1.4rem;
+  }
+  .catalog-card__body {
+    padding: 1.2rem 1.4rem 1.6rem;
+  }
+  .catalog-card__title {
+    font-size: 1.7rem;
+  }
+  .catalog-card__price {
+    font-size: 1.9rem;
+  }
+  .catalog-card__add {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+}

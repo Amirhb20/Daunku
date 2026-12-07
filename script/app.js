@@ -51,13 +51,7 @@ hotspots.forEach((spot) => {
 featuredAdd.addEventListener("click", () => {
   const { name, price, img } =
     document.querySelector(".hotspot--active").dataset;
-  const exist = window.cart.find((item) => item.title === name);
-
-  if (exist) exist.qty++;
-  else window.cart.push({ title: name, price: Number(price), img, qty: 1 });
-
-  renderAndSave();
-  cardtab.classList.add("cardtab--show");
+  addPlantToCart({ title: name, price: Number(price), img });
 });
 
 // ===== Header: signup note =====
@@ -427,7 +421,21 @@ menuListItems.forEach((menuListItem) => {
   });
 });
 
-window.addEventListener("scroll", () => {
+let scrollTicking = false;
+window.addEventListener(
+  "scroll",
+  () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      scrollTicking = false;
+      updateActiveMenuItem();
+    });
+  },
+  { passive: true },
+);
+
+function updateActiveMenuItem() {
   let currentSection = "";
 
   sections.forEach((section) => {
@@ -454,4 +462,235 @@ window.addEventListener("scroll", () => {
       item.classList.add("list__item--active");
     }
   });
+}
+
+// ===== Pause header animations when it is off screen =====
+const headerEl = document.querySelector(".header");
+if (headerEl && "IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    headerEl.classList.toggle("header--offscreen", !entry.isIntersecting);
+  }).observe(headerEl);
+}
+
+// ===== Cart helper (shared by header and catalog) =====
+function addPlantToCart({ title, price, img }) {
+  const exist = window.cart.find((item) => item.title === title);
+
+  if (exist) exist.qty++;
+  else window.cart.push({ title, price, img, qty: 1 });
+
+  renderAndSave();
+  cardtab.classList.add("cardtab--show");
+}
+
+// ===== Catalog: See all collection =====
+const PLANTS = [
+  {
+    title: "Philodendron",
+    price: 65,
+    img: "./images/plant.png",
+    tags: ["low-light", "easy"],
+  },
+  {
+    title: "Peace Lily",
+    price: 35,
+    img: "./images/peace-lily-plant.png",
+    tags: ["low-light"],
+  },
+  {
+    title: "Snake Plant",
+    price: 20,
+    img: "./images/snake-plant.png",
+    tags: ["low-light", "easy"],
+  },
+  {
+    title: "ZZ Plant",
+    price: 42,
+    img: "./images/zz-plant.png",
+    tags: ["low-light", "easy"],
+  },
+  {
+    title: "Monstera",
+    price: 55,
+    img: "./images/plants/monstera.webp",
+    tags: ["low-light"],
+  },
+  {
+    title: "Calathea",
+    price: 38,
+    img: "./images/plants/calathea.webp",
+    tags: ["low-light"],
+  },
+  {
+    title: "Aloe Vera",
+    price: 18,
+    img: "./images/plants/aloe-vera.webp",
+    tags: ["bright", "easy"],
+  },
+  {
+    title: "Jade Plant",
+    price: 24,
+    img: "./images/plants/jade-plant.webp",
+    tags: ["bright", "easy"],
+  },
+  {
+    title: "Fiddle Leaf Fig",
+    price: 70,
+    img: "./images/plants/fiddle-leaf-fig.webp",
+    tags: ["bright"],
+  },
+  {
+    title: "Barrel Cactus",
+    price: 15,
+    img: "./images/plants/barrel-cactus.webp",
+    tags: ["bright", "easy"],
+  },
+  {
+    title: "Rubber Plant",
+    price: 48,
+    img: "./images/plants/rubber-plant.webp",
+    tags: ["bright", "easy"],
+  },
+  {
+    title: "Spider Plant",
+    price: 22,
+    img: "./images/plants/spider-plant.webp",
+    tags: ["easy"],
+  },
+];
+const TAG_LABELS = {
+  "low-light": "Low light",
+  bright: "Bright light",
+  easy: "Easy care",
+};
+
+const catalog = document.querySelector(".catalog");
+const catalogGrid = catalog.querySelector(".catalog__grid");
+const catalogCount = catalog.querySelector(".catalog__count");
+const catalogChips = catalog.querySelectorAll(".catalog__chip");
+const openCatalogBtn = document.querySelector(".product-cpation__btn");
+let catalogOpener = null;
+let catalogTimer = null;
+
+const catalogCardCache = new Map();
+
+function createCatalogCard(plant) {
+  if (catalogCardCache.has(plant.title))
+    return catalogCardCache.get(plant.title);
+  const card = document.createElement("article");
+  card.className = "catalog-card";
+
+  const photo = document.createElement("div");
+  photo.className = "catalog-card__photo";
+  const img = document.createElement("img");
+  img.src = plant.img;
+  img.alt = `${plant.title} in a pot`;
+  img.decoding = "async";
+  photo.append(img);
+
+  const title = document.createElement("h3");
+  title.className = "catalog-card__title";
+  title.textContent = plant.title;
+
+  const meta = document.createElement("p");
+  meta.className = "catalog-card__meta";
+  meta.textContent = plant.tags.map((tag) => TAG_LABELS[tag]).join(" · ");
+
+  const price = document.createElement("span");
+  price.className = "catalog-card__price";
+  price.textContent = `$${plant.price.toFixed(2)}`;
+
+  const add = document.createElement("button");
+  add.type = "button";
+  add.className = "catalog-card__add";
+  add.setAttribute("aria-label", `Add ${plant.title} to cart`);
+  add.textContent = "+";
+  add.addEventListener("click", () => {
+    addPlantToCart(plant);
+    add.classList.add("catalog-card__add--done");
+    setTimeout(() => add.classList.remove("catalog-card__add--done"), 900);
+  });
+
+  const bottom = document.createElement("div");
+  bottom.className = "catalog-card__bottom";
+  bottom.append(price, add);
+
+  const body = document.createElement("div");
+  body.className = "catalog-card__body";
+  body.append(title, meta, bottom);
+
+  card.append(photo, body);
+  catalogCardCache.set(plant.title, card);
+  return card;
+}
+
+function renderCatalog(filter = "all") {
+  const list = PLANTS.filter(
+    (p) => filter === "all" || p.tags.includes(filter),
+  );
+  catalogGrid.replaceChildren(...list.map(createCatalogCard));
+  catalogGrid.scrollTop = 0;
+  catalogCount.textContent = `${list.length} plants`;
+  catalogChips.forEach((chip) => {
+    const active = chip.dataset.filter === filter;
+    chip.classList.toggle("catalog__chip--active", active);
+    chip.setAttribute("aria-pressed", active);
+  });
+}
+
+function openCatalog() {
+  clearTimeout(catalogTimer);
+  catalogOpener = document.activeElement;
+  renderCatalog();
+  catalog.hidden = false;
+  document.documentElement.classList.add("no-scroll");
+  requestAnimationFrame(() => catalog.classList.add("catalog--open"));
+  catalog.querySelector(".catalog__close").focus();
+}
+
+function closeCatalog() {
+  catalog.classList.remove("catalog--open");
+  document.documentElement.classList.remove("no-scroll");
+  catalogTimer = setTimeout(() => (catalog.hidden = true), 250);
+  if (catalogOpener) catalogOpener.focus();
+}
+
+openCatalogBtn.addEventListener("click", openCatalog);
+
+// Warm up cards and images while the browser is idle, so opening is instant.
+const warmCatalog = () => {
+  PLANTS.forEach(createCatalogCard);
+  catalogGrid.replaceChildren(...PLANTS.map(createCatalogCard));
+  catalogGrid.replaceChildren();
+};
+if ("requestIdleCallback" in window)
+  requestIdleCallback(warmCatalog, { timeout: 3000 });
+else setTimeout(warmCatalog, 1500);
+openCatalogBtn.addEventListener(
+  "pointerenter",
+  () => PLANTS.forEach(createCatalogCard),
+  { once: true },
+);
+catalog.addEventListener("click", (e) => {
+  if (e.target.closest("[data-close]")) closeCatalog();
+  const chip = e.target.closest(".catalog__chip");
+  if (chip) renderCatalog(chip.dataset.filter);
+});
+document.addEventListener("keydown", (e) => {
+  if (catalog.hidden) return;
+  if (e.key === "Escape" && !cardtab.classList.contains("cardtab--show")) {
+    closeCatalog();
+  }
+  if (e.key === "Tab") {
+    const items = [...catalog.querySelectorAll("button")];
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
 });
