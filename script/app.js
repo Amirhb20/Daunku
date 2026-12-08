@@ -49,8 +49,7 @@ hotspots.forEach((spot) => {
 });
 
 featuredAdd.addEventListener("click", () => {
-  const { name, price, img } =
-    document.querySelector(".hotspot--active").dataset;
+  const { name, price, img } = document.querySelector(".hotspot--active").dataset;
   addPlantToCart({ title: name, price: Number(price), img });
 });
 
@@ -389,6 +388,7 @@ function updateTotalPrice(cartData) {
   cartTotalPriceEl.innerText = `$${total.toFixed(2)}`;
 }
 
+
 //scrool section
 menuListItems.forEach((menuListItem) => {
   menuListItem.addEventListener("click", function (e) {
@@ -411,18 +411,14 @@ menuListItems.forEach((menuListItem) => {
 });
 
 let scrollTicking = false;
-window.addEventListener(
-  "scroll",
-  () => {
-    if (scrollTicking) return;
-    scrollTicking = true;
-    requestAnimationFrame(() => {
-      scrollTicking = false;
-      updateActiveMenuItem();
-    });
-  },
-  { passive: true },
-);
+window.addEventListener("scroll", () => {
+  if (scrollTicking) return;
+  scrollTicking = true;
+  requestAnimationFrame(() => {
+    scrollTicking = false;
+    updateActiveMenuItem();
+  });
+}, { passive: true });
 
 function updateActiveMenuItem() {
   let currentSection = "";
@@ -474,84 +470,20 @@ function addPlantToCart({ title, price, img }) {
 
 // ===== Catalog: See all collection =====
 const PLANTS = [
-  {
-    title: "Philodendron",
-    price: 65,
-    img: "./images/plant.png",
-    tags: ["low-light", "easy"],
-  },
-  {
-    title: "Peace Lily",
-    price: 35,
-    img: "./images/peace-lily-plant.png",
-    tags: ["low-light"],
-  },
-  {
-    title: "Snake Plant",
-    price: 20,
-    img: "./images/snake-plant.png",
-    tags: ["low-light", "easy"],
-  },
-  {
-    title: "ZZ Plant",
-    price: 42,
-    img: "./images/zz-plant.png",
-    tags: ["low-light", "easy"],
-  },
-  {
-    title: "Monstera",
-    price: 55,
-    img: "./images/plants/monstera.webp",
-    tags: ["low-light"],
-  },
-  {
-    title: "Calathea",
-    price: 38,
-    img: "./images/plants/calathea.webp",
-    tags: ["low-light"],
-  },
-  {
-    title: "Aloe Vera",
-    price: 18,
-    img: "./images/plants/aloe-vera.webp",
-    tags: ["bright", "easy"],
-  },
-  {
-    title: "Jade Plant",
-    price: 24,
-    img: "./images/plants/jade-plant.webp",
-    tags: ["bright", "easy"],
-  },
-  {
-    title: "Fiddle Leaf Fig",
-    price: 70,
-    img: "./images/plants/fiddle-leaf-fig.webp",
-    tags: ["bright"],
-  },
-  {
-    title: "Barrel Cactus",
-    price: 15,
-    img: "./images/plants/barrel-cactus.webp",
-    tags: ["bright", "easy"],
-  },
-  {
-    title: "Rubber Plant",
-    price: 48,
-    img: "./images/plants/rubber-plant.webp",
-    tags: ["bright", "easy"],
-  },
-  {
-    title: "Spider Plant",
-    price: 22,
-    img: "./images/plants/spider-plant.webp",
-    tags: ["easy"],
-  },
+  { title: "Philodendron", price: 65, img: "./images/plant.png", tags: ["low-light", "easy"] },
+  { title: "Peace Lily", price: 35, img: "./images/peace-lily-plant.png", tags: ["low-light"] },
+  { title: "Snake Plant", price: 20, img: "./images/snake-plant.png", tags: ["low-light", "easy"] },
+  { title: "ZZ Plant", price: 42, img: "./images/zz-plant.png", tags: ["low-light", "easy"] },
+  { title: "Monstera", price: 55, img: "./images/plants/monstera.webp", tags: ["low-light"] },
+  { title: "Calathea", price: 38, img: "./images/plants/calathea.webp", tags: ["low-light"] },
+  { title: "Aloe Vera", price: 18, img: "./images/plants/aloe-vera.webp", tags: ["bright", "easy"] },
+  { title: "Jade Plant", price: 24, img: "./images/plants/jade-plant.webp", tags: ["bright", "easy"] },
+  { title: "Fiddle Leaf Fig", price: 70, img: "./images/plants/fiddle-leaf-fig.webp", tags: ["bright"] },
+  { title: "Barrel Cactus", price: 15, img: "./images/plants/barrel-cactus.webp", tags: ["bright", "easy"] },
+  { title: "Rubber Plant", price: 48, img: "./images/plants/rubber-plant.webp", tags: ["bright", "easy"] },
+  { title: "Spider Plant", price: 22, img: "./images/plants/spider-plant.webp", tags: ["easy"] },
 ];
-const TAG_LABELS = {
-  "low-light": "Low light",
-  bright: "Bright light",
-  easy: "Easy care",
-};
+const TAG_LABELS = { "low-light": "Low light", bright: "Bright light", easy: "Easy care" };
 
 const catalog = document.querySelector(".catalog");
 const catalogGrid = catalog.querySelector(".catalog__grid");
@@ -564,8 +496,7 @@ let catalogTimer = null;
 const catalogCardCache = new Map();
 
 function createCatalogCard(plant) {
-  if (catalogCardCache.has(plant.title))
-    return catalogCardCache.get(plant.title);
+  if (catalogCardCache.has(plant.title)) return catalogCardCache.get(plant.title);
   const card = document.createElement("article");
   card.className = "catalog-card";
 
@@ -614,9 +545,7 @@ function createCatalogCard(plant) {
 }
 
 function renderCatalog(filter = "all") {
-  const list = PLANTS.filter(
-    (p) => filter === "all" || p.tags.includes(filter),
-  );
+  const list = PLANTS.filter((p) => filter === "all" || p.tags.includes(filter));
   catalogGrid.replaceChildren(...list.map(createCatalogCard));
   catalogGrid.scrollTop = 0;
   catalogCount.textContent = `${list.length} plants`;
@@ -652,14 +581,9 @@ const warmCatalog = () => {
   catalogGrid.replaceChildren(...PLANTS.map(createCatalogCard));
   catalogGrid.replaceChildren();
 };
-if ("requestIdleCallback" in window)
-  requestIdleCallback(warmCatalog, { timeout: 3000 });
+if ("requestIdleCallback" in window) requestIdleCallback(warmCatalog, { timeout: 3000 });
 else setTimeout(warmCatalog, 1500);
-openCatalogBtn.addEventListener(
-  "pointerenter",
-  () => PLANTS.forEach(createCatalogCard),
-  { once: true },
-);
+openCatalogBtn.addEventListener("pointerenter", () => PLANTS.forEach(createCatalogCard), { once: true });
 catalog.addEventListener("click", (e) => {
   if (e.target.closest("[data-close]")) closeCatalog();
   const chip = e.target.closest(".catalog__chip");
@@ -683,3 +607,99 @@ document.addEventListener("keydown", (e) => {
     }
   }
 });
+
+// ===== Protect: fade slider =====
+const protectSlider = document.querySelector(".Protect-slider");
+
+if (protectSlider) {
+  const slides = protectSlider.querySelectorAll(".Protect-slider__slide");
+  const dots = protectSlider.querySelectorAll(".Protect-slider__dot");
+  const AUTOPLAY_DELAY = 5000;
+  const SWIPE_DISTANCE = 40;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let currentSlide = 0;
+  let autoplayTimer = null;
+  let autoplayStopped = reduceMotion.matches;
+  let isHovered = false;
+  let isVisible = true;
+  let swipeStartX = null;
+
+  function showSlide(index) {
+    currentSlide = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const isActive = i === currentSlide;
+      slide.classList.toggle("is-active", isActive);
+      slide.setAttribute("aria-hidden", String(!isActive));
+    });
+    dots.forEach((dot, i) => {
+      const isActive = i === currentSlide;
+      dot.classList.toggle("is-active", isActive);
+      if (isActive) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+  }
+
+  function clearAutoplay() {
+    clearInterval(autoplayTimer);
+    autoplayTimer = null;
+  }
+
+  function updateAutoplay() {
+    clearAutoplay();
+    if (autoplayStopped || isHovered || !isVisible || document.hidden) return;
+    autoplayTimer = setInterval(() => showSlide(currentSlide + 1), AUTOPLAY_DELAY);
+  }
+
+  // Manual use stops autoplay for good.
+  function goTo(index) {
+    autoplayStopped = true;
+    clearAutoplay();
+    showSlide(index);
+  }
+
+  protectSlider.addEventListener("click", (e) => {
+    const button = e.target.closest("button");
+    if (!button) return;
+    if (button.dataset.slideDir) goTo(currentSlide + Number(button.dataset.slideDir));
+    else if (button.classList.contains("Protect-slider__dot")) goTo([...dots].indexOf(button));
+  });
+
+  protectSlider.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") goTo(currentSlide + 1);
+    else if (e.key === "ArrowLeft") goTo(currentSlide - 1);
+  });
+
+  protectSlider.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button")) return;
+    swipeStartX = e.clientX;
+  });
+  protectSlider.addEventListener("pointerup", (e) => {
+    if (swipeStartX === null) return;
+    const distance = e.clientX - swipeStartX;
+    swipeStartX = null;
+    if (Math.abs(distance) >= SWIPE_DISTANCE) goTo(currentSlide + (distance < 0 ? 1 : -1));
+  });
+  protectSlider.addEventListener("pointercancel", () => (swipeStartX = null));
+
+  protectSlider.addEventListener("pointerenter", (e) => {
+    if (e.pointerType !== "mouse") return;
+    isHovered = true;
+    updateAutoplay();
+  });
+  protectSlider.addEventListener("pointerleave", () => {
+    isHovered = false;
+    swipeStartX = null;
+    updateAutoplay();
+  });
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      updateAutoplay();
+    }, { threshold: 0.3 }).observe(protectSlider);
+  }
+  document.addEventListener("visibilitychange", updateAutoplay);
+
+  showSlide(0);
+  updateAutoplay();
+}

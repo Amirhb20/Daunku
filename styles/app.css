@@ -691,11 +691,7 @@ hotspots and featured
   width: 100%;
   height: 80%;
   background:
-    radial-gradient(
-      circle at 50% 38%,
-      rgba(255, 255, 255, 0.55),
-      transparent 60%
-    ),
+    radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.55), transparent 60%),
     linear-gradient(180deg, #d6e2f2 0%, #bccce3 100%);
   border-top-left-radius: 5rem;
   border-top-right-radius: 5rem;
@@ -1074,11 +1070,7 @@ html.no-scroll .header *::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(8, 19, 35, 0) 50%,
-    rgba(8, 19, 35, 0.75)
-  );
+  background: linear-gradient(180deg, rgba(8, 19, 35, 0) 50%, rgba(8, 19, 35, 0.75));
   pointer-events: none;
 }
 .reference__img__title {
@@ -1116,12 +1108,22 @@ html.no-scroll .header *::after {
 .Protect {
   margin-top: 25rem;
 }
+.Protect-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "head slider"
+    "content slider";
+  grid-template-rows: auto 1fr;
+  column-gap: 6rem;
+}
 .Protect-head {
+  grid-area: head;
   max-width: 48rem;
 }
 .Protect-head__title {
   font-family: "worksans Medium";
-  font-size: 6.4rem;
+  font-size: 5.6rem;
   color: var(--text-color);
   line-height: 1.2;
 }
@@ -1131,40 +1133,195 @@ html.no-scroll .header *::after {
   margin-top: 2rem;
 }
 .Protect-content {
-  margin-top: 8rem;
+  grid-area: content;
+  margin-top: 5rem;
 }
 .Protect-content__section {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 2rem;
-  margin-bottom: 3rem;
+  margin-bottom: 2.8rem;
 }
 .Protect-content__icon {
-  width: 8rem;
-  height: 8rem;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 7.2rem;
+  height: 7.2rem;
+  border-radius: 2.2rem;
+  background: linear-gradient(135deg, rgba(42, 245, 152, 0.16), rgba(0, 158, 253, 0.16));
 }
-
+.Protect-content__icon svg {
+  width: 4rem;
+  height: 4rem;
+}
 .Protect-content__text {
   max-width: 49rem;
 }
 .Protect-content__title {
   font-family: "worksans Medium";
-  font-size: 3.2rem;
+  font-size: 2.6rem;
   color: #000000;
 }
 .Protect-content__caption {
-  font-size: 2rem;
+  font-size: 1.8rem;
+  line-height: 1.5;
   color: #4f4f4f;
+  margin-top: 0.4rem;
 }
-.Protect-photo {
+
+/* ---- Protect slider (fade) ---- */
+.Protect-slider {
+  grid-area: slider;
+  position: relative;
+  min-height: 52rem;
+  border-radius: 4rem;
+  overflow: hidden;
+  background: #e9eef5;
+  touch-action: pan-y;
+}
+.Protect-slider:focus-visible {
+  outline: 2px solid #009efd;
+  outline-offset: 3px;
+}
+.Protect-slider__viewport {
+  position: absolute;
+  inset: 0;
+}
+.Protect-slider__slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.7s ease,
+    visibility 0s linear 0.7s;
+}
+.Protect-slider__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.Protect-slider__slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 1.4s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.Protect-slider__slide.is-active img {
+  transform: scale(1);
+}
+.Protect-slider__slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 19, 35, 0) 50%, rgba(8, 19, 35, 0.68));
+  pointer-events: none;
+}
+.Protect-slider__caption {
+  position: absolute;
+  left: 2.8rem;
+  bottom: 7.2rem;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+  font-family: "worksans SemiBold";
+  font-size: 3rem;
+  color: var(--primary-color);
+}
+.Protect-slider__caption span {
+  font-size: 1.7rem;
+  color: #7dffc4;
+}
+.Protect-slider__controls {
+  position: absolute;
+  left: 2.8rem;
+  right: 2.4rem;
+  bottom: 2.4rem;
+  z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: center;
-  height: 100%;
+  justify-content: space-between;
 }
-.Protect-photo__img {
-  width: 100%;
-  height: 85%;
+.Protect-slider__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+.Protect-slider__dot {
+  position: relative;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.Protect-slider__dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.6);
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
+}
+.Protect-slider__dot.is-active::before {
+  width: 3rem;
+  background: linear-gradient(90deg, #2af598, #009efd);
+}
+.Protect-slider__arrows {
+  display: flex;
+  gap: 1rem;
+}
+.Protect-slider__btn {
+  display: grid;
+  place-items: center;
+  width: 4.8rem;
+  height: 4.8rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--primary-color);
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+.Protect-slider__btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+.Protect-slider__btn svg {
+  width: 2rem;
+  height: 2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.Protect-slider button:focus-visible {
+  outline: 2px solid #7dffc4;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .Protect-slider__slide,
+  .Protect-slider__slide img,
+  .Protect-slider__dot::before {
+    transition: none;
+  }
 }
 /*
 
