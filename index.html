@@ -1265,67 +1265,130 @@
         <div class="footer-content">
           <div class="footer-content-top">
             <div class="footer-newslatter">
-              <h4 class="footer-newslatter__title">Newslatter</h4>
-              <div class="footer-newslatter__box">
+              <p class="footer-newslatter__eyebrow">Newsletter</p>
+              <h2 class="footer-newslatter__title">Get plant care tips</h2>
+            </div>
+            <div class="footer-newslatter__form">
+              <form class="footer-newslatter__box">
                 <input
                   type="email"
+                  name="email"
                   class="footer-newslatter__input"
                   placeholder="Enter your email"
+                  aria-label="Email address"
+                  autocomplete="email"
+                  required
                 />
                 <button class="footer-newslatter__button" type="submit">
                   Subscribe
                 </button>
-              </div>
+              </form>
+              <p class="footer-newslatter__status" role="status"></p>
             </div>
-            <div class="footer-text">
-              <div class="footer-text__box">
-                <h5 class="footer-text__box__title">Support</h5>
-                <ul class="footer-text__list">
-                  <li class="footer-text__list__item">About Us</li>
-                  <li class="footer-text__list__item">Careers</li>
-                  <li class="footer-text__list__item">Blog</li>
-                </ul>
-              </div>
-              <div class="footer-text__box">
-                <h5 class="footer-text__box__title">Useful Link</h5>
-                <ul class="footer-text__list">
-                  <li class="footer-text__list__item">Payment & Tax</li>
-                  <li class="footer-text__list__item">Team of service</li>
-                  <li class="footer-text__list__item">Privaci Policy</li>
-                </ul>
-              </div>
-              <div class="footer-text__box">
-                <h5 class="footer-text__box__title">Our Menu</h5>
-                <ul class="footer-text__list">
-                  <li class="footer-text__list__item">Best Product</li>
-                  <li class="footer-text__list__item">Category</li>
-                </ul>
-              </div>
-              <div class="footer-text__box">
-                <h5 class="footer-text__box__title">Address</h5>
-                <ul class="footer-text__list">
-                  <li class="footer-text__list__item">
-                    JL. Setiabudhi No. 193 Sukasari, Bandung West Java,
-                    Indonesia
-                  </li>
-                  <li class="footer-text__list__item">hallo@daunku.com</li>
-                </ul>
-              </div>
+          </div>
+          <div class="footer-text">
+            <div class="footer-text__box">
+              <h3 class="footer-text__box__title">Support</h3>
+              <ul class="footer-text__list">
+                <li class="footer-text__list__item">About Us</li>
+                <li class="footer-text__list__item">Careers</li>
+                <li class="footer-text__list__item">Blog</li>
+              </ul>
+            </div>
+            <div class="footer-text__box">
+              <h3 class="footer-text__box__title">Useful Links</h3>
+              <ul class="footer-text__list">
+                <li class="footer-text__list__item">Payment &amp; Tax</li>
+                <li class="footer-text__list__item">Terms of Service</li>
+                <li class="footer-text__list__item">Privacy Policy</li>
+              </ul>
+            </div>
+            <div class="footer-text__box">
+              <h3 class="footer-text__box__title">Our Menu</h3>
+              <ul class="footer-text__list">
+                <li class="footer-text__list__item">
+                  <a href="#shop">Best Product</a>
+                </li>
+                <li class="footer-text__list__item">
+                  <a href="#reference">Reference</a>
+                </li>
+                <li class="footer-text__list__item">
+                  <a href="#Protect">Care Guide</a>
+                </li>
+              </ul>
+            </div>
+            <div class="footer-text__box footer-text__box--address">
+              <h3 class="footer-text__box__title">Address</h3>
+              <ul class="footer-text__list">
+                <li class="footer-text__list__item">
+                  JL. Setiabudhi No. 193 Sukasari, Bandung West Java, Indonesia
+                </li>
+                <li class="footer-text__list__item">
+                  <a href="mailto:hallo@daunku.com">hallo@daunku.com</a>
+                </li>
+              </ul>
             </div>
           </div>
           <div class="footer-contnt-bottom">
             <p class="footer-contnt-bottom__text">
-              © 2022 Daunku - All rights reserved.
+              © 2026 Daunku - All rights reserved.
             </p>
+            <div class="footer-social">
+              <a
+                href="https://www.instagram.com/"
+                class="footer-social__link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Daunku on Instagram"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <rect x="4" y="4" width="16" height="16" rx="4" />
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M16.5 7.5v.01" />
+                </svg>
+              </a>
+              <a
+                href="https://www.facebook.com/"
+                class="footer-social__link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Daunku on Facebook"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M7 10v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3V3h-3a5 5 0 0 0-5 5v2z"
+                  />
+                </svg>
+              </a>
+            </div>
           </div>
-          <a href="#" class="scroll"
+          <a href="#" class="scroll" aria-label="Back to top"
             ><svg
               class="scroll__icon"
               fill="none"
               viewBox="0 0 24 24"
               stroke-width="2.5"
               stroke="currentColor"
-              class="size-6"
+              aria-hidden="true"
+              focusable="false"
             >
               <path
                 stroke-linecap="round"
