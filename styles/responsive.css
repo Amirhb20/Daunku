@@ -1,30 +1,4 @@
-@media screen and (max-width: 1550px) {
-  .product {
-    flex-direction: column;
-  }
-  .product-content {
-    margin-right: 0;
-    margin-bottom: 14rem;
-    align-items: center;
-  }
-  .product-cpation {
-    justify-content: center;
-  }
-  .product-card {
-    justify-content: flex-start;
-    gap: 3rem;
-  }
-}
 @media screen and (max-width: 1200px) {
-  .product-card__box {
-    margin-bottom: 8rem;
-  }
-  .product-card__box:last-child {
-    margin-bottom: 0;
-  }
-  .product-title {
-    margin-bottom: 2.5rem;
-  }
   .product-card__box {
     margin-bottom: 8rem;
   }
@@ -63,9 +37,6 @@
   .reference-content__title {
     font-size: 5rem;
   }
-  .product-title {
-    margin-bottom: 2rem;
-  }
 }
 @media screen and (max-width: 768px) {
   .product-card {
@@ -86,15 +57,6 @@
   }
   .reference-content__descriptoin {
     font-size: 2rem;
-  }
-  .product-card {
-    justify-content: center;
-    gap: 3rem;
-  }
-  .product-title {
-    text-align: center;
-    font-size: 5.5rem;
-    margin-bottom: 1.5rem;
   }
 }
 
@@ -443,5 +405,20 @@ Footer
     flex-direction: column;
     align-items: flex-start;
     padding-top: 2.4rem;
+  }
+}
+
+/*
+----
+Cart
+----
+*/
+@media screen and (max-width: 576px) {
+  .cardtab__panel {
+    width: 100%;
+    padding: 1.6rem;
+  }
+  .cardtab__title {
+    font-size: 2.2rem;
   }
 }

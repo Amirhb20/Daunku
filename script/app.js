@@ -7,9 +7,7 @@ const shoppingCart = document.querySelector(".shopping");
 const shoppingCountEl = document.querySelector(".shopping__text");
 const cardtab = document.querySelector(".cardtab");
 const btnClose = document.querySelector(".btn-close");
-const aboutUsImage = document.querySelectorAll(".aboutus__img__title");
 const menuListItems = document.querySelectorAll(".list__item");
-const sections = document.querySelectorAll("main > section");
 const cartTotalPriceEl = document.querySelector(".cardtab-total__price");
 
 // ===== Header: mobile menu =====
@@ -51,7 +49,10 @@ hotspots.forEach((spot) => {
 featuredAdd.addEventListener("click", () => {
   const { name, price, img } =
     document.querySelector(".hotspot--active").dataset;
-  addPlantToCart({ title: name, price: Number(price), img });
+  addPlantToCart(
+    { title: name, price: Number(price), img },
+    { rect: featuredAdd.getBoundingClientRect() },
+  );
 });
 
 // ===== Header: signup note =====
@@ -107,351 +108,389 @@ const observer = new IntersectionObserver(
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         aboutSection.classList.add("show");
-        observer.unobserve(aboutSection); // فقط یک بار اجرا شود
+        observer.unobserve(aboutSection); // run once
       }
     });
   },
   {
-    threshold: 0.5, // 30٪ بخش دیده شود
+    threshold: 0.25, // a quarter of the gallery is visible
   },
 );
 
 observer.observe(aboutSection);
 
-shoppingCart.addEventListener("click", function () {
-  cardtab.classList.toggle("cardtab--show");
-});
-btnClose.addEventListener("click", function () {
-  cardtab.classList.remove("cardtab--show");
-});
-// ===== Selectors =====
-const addToCartBtns = document.querySelectorAll(
-  ".product-card__box__price__icon",
-);
-const cartTab = document.querySelector(".cardtab");
-const closeCartBtn = document.querySelector(".btn-close");
+// ===== Cart =====
+const CART_KEY = "myShoppingCart";
+const TRASH_ICON =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg>';
+
 const listCard = document.querySelector(".listcard");
-const cartCount = document.querySelector(".shopping__text");
+const cartPanel = document.querySelector(".cardtab__panel");
+const cartCountBadge = document.querySelector(".cardtab__count");
+const cartEmpty = document.querySelector(".cardtab-empty");
+const cartSummary = document.querySelector(".cartab-bottom");
+const cartSubtotalEl = document.querySelector(".cardtab-line__value--subtotal");
+let cartOpener = null;
+let cart = loadCart();
 
-// ===== State =====
-let cart = [];
-
-// ===== Open / Close Cart =====
-function openCart() {
-  cartTab.classList.add("active");
+function isValidCartItem(item) {
+  return (
+    item &&
+    typeof item.title === "string" &&
+    typeof item.img === "string" &&
+    Number.isFinite(item.price) &&
+    item.price >= 0 &&
+    Number.isInteger(item.qty) &&
+    item.qty > 0
+  );
 }
 
-function closeCart() {
-  cartTab.classList.remove("active");
-}
-
-closeCartBtn.addEventListener("click", closeCart);
-
-// ===== Add to Cart =====
-addToCartBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const card = btn.closest(".product-card__box");
-
-    const title = card.querySelector(".product-card__box__title").innerText;
-
-    const priceText = card.querySelector(
-      ".product-card__box__price__text",
-    ).innerText;
-
-    const price = parseFloat(priceText.replace("$", ""));
-    const img = card.querySelector(".product-card__box__img").src;
-
-    addItem(title, price, img);
-    openCart();
-    scrollToCartIcon();
-  });
-});
-
-// ===== Add Item Logic =====
-function addItem(title, price, img) {
-  const exist = cart.find((item) => item.title === title);
-
-  if (exist) {
-    exist.qty++;
-  } else {
-    cart.push({
-      title,
-      price,
-      img,
-      qty: 1,
-    });
+function loadCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_KEY));
+    return Array.isArray(saved) ? saved.filter(isValidCartItem) : [];
+  } catch {
+    return [];
   }
+}
 
+function saveCart() {
+  try {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  } catch {
+    // Storage can be full or blocked. The cart still works for this visit.
+  }
+}
+
+function formatPrice(value) {
+  return `$${value.toFixed(2)}`;
+}
+
+function createEl(tag, className, text) {
+  const el = document.createElement(tag);
+  el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+function createCartButton(className, action, label, text) {
+  const button = createEl("button", className, text);
+  button.type = "button";
+  button.dataset.action = action;
+  button.setAttribute("aria-label", label);
+  return button;
+}
+
+function createCartItem(item, index) {
+  const row = createEl("li", "item");
+  row.dataset.index = index;
+
+  const photo = createEl("div", "item__photo");
+  const img = createEl("img", "listcard__img");
+  img.src = item.img;
+  img.alt = "";
+  photo.append(img);
+
+  const remove = createCartButton(
+    "btn-card-close",
+    "remove",
+    `Remove ${item.title} from cart`,
+  );
+  remove.innerHTML = TRASH_ICON;
+  const top = createEl("div", "item__top");
+  top.append(createEl("h3", "name", item.title), remove);
+
+  const quantity = createEl("div", "quantity");
+  quantity.setAttribute("role", "group");
+  quantity.setAttribute("aria-label", `Quantity of ${item.title}`);
+  quantity.append(
+    createCartButton(
+      "minus",
+      "minus",
+      `Decrease quantity of ${item.title}`,
+      "−",
+    ),
+    createEl("span", "quantity__text", item.qty),
+    createCartButton("plus", "plus", `Increase quantity of ${item.title}`, "+"),
+  );
+  const bottom = createEl("div", "item__bottom");
+  bottom.append(
+    createEl("p", "total-price", formatPrice(item.price * item.qty)),
+    quantity,
+  );
+
+  const body = createEl("div", "item__body");
+  body.append(top, bottom);
+  row.append(photo, body);
+  return row;
+}
+
+function renderCart() {
+  const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const isEmpty = cart.length === 0;
+
+  listCard.replaceChildren(...cart.map(createCartItem));
+  cartEmpty.hidden = !isEmpty;
+  cartSummary.hidden = isEmpty;
+  cartCountBadge.hidden = isEmpty;
+  cartCountBadge.textContent = totalQty;
+  shoppingCountEl.textContent = totalQty;
+  shoppingCart.setAttribute(
+    "aria-label",
+    `Open shopping cart, ${totalQty} ${totalQty === 1 ? "item" : "items"}`,
+  );
+  cartSubtotalEl.textContent = formatPrice(total);
+  cartTotalPriceEl.textContent = formatPrice(total);
+}
+
+function updateCart() {
+  saveCart();
   renderCart();
 }
 
-// ===== Render Cart =====
-function renderCart() {
-  listCard.innerHTML = "";
-  let totalQty = 0;
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+);
+const FLY_DURATION = 520;
+const cartStatus = document.querySelector(".cart-status");
 
-  cart.forEach((item, index) => {
-    totalQty += item.qty;
-
-    listCard.innerHTML += `
-      <div class="item">
-        <div class="image">
-          <img src="${item.img}" class="listcard__img">
-        </div>
-
-        <h3 class="name">${item.title}</h3>
-        <p class="total-price">$${(item.price * item.qty).toFixed(2)}</p>
-
-        <div class="quantity">
-          <span class="minus" data-index="${index}">-</span>
-          <span class="quantity__text">${item.qty}</span>
-          <span class="plus" data-index="${index}">+</span>
-        </div>
-
-        <button class="btn-card-close" data-index="${index}"><i class="bi bi-trash"></i></button>
-      </div>
-    `;
-  });
-
-  cartCount.innerText = totalQty;
-  updateTotalPrice(window.cart);
-  attachEvents();
+// Tells the user something was added, without opening the cart.
+function pulseCartIcon() {
+  shoppingCart.classList.remove("pulse");
+  void shoppingCart.offsetWidth;
+  shoppingCart.classList.add("pulse");
 }
+shoppingCart.addEventListener("animationend", (e) => {
+  if (e.animationName === "cart-ring") shoppingCart.classList.remove("pulse");
+});
 
-// ===== Quantity & Remove Events =====
-function attachEvents() {
-  document.querySelectorAll(".plus").forEach((btn) => {
-    btn.onclick = () => {
-      cart[btn.dataset.index].qty++;
-      renderCart();
-    };
-  });
-
-  document.querySelectorAll(".minus").forEach((btn) => {
-    btn.onclick = () => {
-      const i = btn.dataset.index;
-      cart[i].qty--;
-
-      if (cart[i].qty === 0) cart.splice(i, 1);
-      renderCart();
-    };
-  });
-
-  document.querySelectorAll(".btn-card-close").forEach((btn) => {
-    btn.onclick = () => {
-      cart.splice(btn.dataset.index, 1);
-      renderCart();
-    };
+// Screen readers hear what happened, since the cart no longer opens by itself.
+function announceAdded(title) {
+  cartStatus.textContent = "";
+  requestAnimationFrame(() => {
+    cartStatus.textContent = `${title} added to cart`;
   });
 }
 
-//scroll to shpping icon
-function scrollToCartIcon() {
-  shoppingCart.scrollIntoView({
-    behavior: "smooth",
-    block: "center",
-  });
+// Flies a copy of the plant photo to the cart icon. The icon position is read
+// on every frame, so the flight stays correct while the page scrolls.
+function flyToCart(src, fromRect) {
+  const size = Math.max(48, Math.min(fromRect.width, fromRect.height, 140));
+  const fly = document.createElement("img");
+  fly.className = "fly-to-cart";
+  fly.src = src;
+  fly.alt = "";
+  fly.style.width = `${size}px`;
+  fly.style.height = `${size}px`;
+  document.body.append(fly);
+
+  const startX = fromRect.left + fromRect.width / 2;
+  const startY = fromRect.top + fromRect.height / 2;
+  const startTime = performance.now();
+
+  const finish = () => {
+    fly.remove();
+    pulseCartIcon();
+  };
+
+  function frame(now) {
+    const t = Math.min((now - startTime) / FLY_DURATION, 1);
+    const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const to = shoppingCart.getBoundingClientRect();
+    const x = startX + (to.left + to.width / 2 - startX) * ease;
+    const y =
+      startY +
+      (to.top + to.height / 2 - startY) * ease -
+      Math.sin(Math.PI * ease) * 60;
+
+    fly.style.transform = `translate3d(${x - size / 2}px, ${y - size / 2}px, 0) scale(${1 - 0.75 * ease})`;
+    fly.style.opacity = t > 0.8 ? (1 - t) / 0.2 : 1;
+
+    if (t < 1) requestAnimationFrame(frame);
+    else finish();
+  }
+  requestAnimationFrame(frame);
+
+  // Background tabs pause animation frames, so make sure nothing gets stuck.
+  setTimeout(() => {
+    if (fly.isConnected) finish();
+  }, FLY_DURATION + 200);
 }
-//local strage
-// ===== LocalStorage Cart Preserve Auto =====
-const cartKey = "myShoppingCart";
 
-// ===== Load Cart from localStorage =====
-function loadCartFromStorage() {
-  const savedCart = localStorage.getItem(cartKey);
-  if (savedCart) {
-    const savedData = JSON.parse(savedCart);
+// Shared by the header, the catalog and the product cards. The cart never opens
+// by itself: the photo flies to the icon and the icon pulses, then the user
+// opens the cart with a click.
+// source.rect: where the photo starts flying from. source.scroll: also scroll
+// smoothly up to the cart icon (used by the product cards).
+function addPlantToCart({ title, price, img }, source = {}) {
+  const exist = cart.find((item) => item.title === title);
+  if (exist) exist.qty++;
+  else cart.push({ title, price, img, qty: 1 });
+  updateCart();
+  announceAdded(title);
 
-    if (savedData.length) {
-      // Update cart count
-      const totalQty = savedData.reduce((sum, item) => sum + item.qty, 0);
-      shoppingCountEl.innerText = totalQty;
+  if (prefersReducedMotion.matches || !source.rect) {
+    pulseCartIcon();
+    return;
+  }
+  if (source.scroll) {
+    shoppingCart.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  flyToCart(img, source.rect);
+}
 
-      // Render saved items
-      listCard.innerHTML = "";
-      savedData.forEach((item, index) => {
-        listCard.innerHTML += `
-          <div class="item">
-            <div class="image">
-              <img src="${item.img}" class="listcard__img">
-            </div>
-            <h3 class="name">${item.title}</h3>
-            <p class="total-price">$${(item.price * item.qty).toFixed(2)}</p>
-            <div class="quantity">
-              <span class="minus" data-index="${index}">-</span>
-              <span class="quantity__text">${item.qty}</span>
-              <span class="plus" data-index="${index}">+</span>
-            </div>
-            <button class="btn-card-close" data-index="${index}">✕</button>
-          </div>
-        `;
-      });
+function openCart() {
+  if (cardtab.classList.contains("cardtab--show")) return;
+  cartOpener = document.activeElement;
+  cardtab.classList.add("cardtab--show");
+  shoppingCart.setAttribute("aria-expanded", "true");
+  cartPanel.querySelector(".btn-close").focus({ preventScroll: true });
+}
+
+function closeCart({ restoreFocus = true } = {}) {
+  cardtab.classList.remove("cardtab--show");
+  shoppingCart.setAttribute("aria-expanded", "false");
+  if (restoreFocus && cartOpener && cartOpener.isConnected) cartOpener.focus();
+  cartOpener = null;
+}
+
+shoppingCart.addEventListener("click", () => {
+  if (cardtab.classList.contains("cardtab--show")) closeCart();
+  else openCart();
+});
+
+cardtab.addEventListener("click", (e) => {
+  const closer = e.target.closest("[data-cart-close]");
+  if (closer) closeCart({ restoreFocus: closer.tagName !== "A" });
+});
+
+listCard.addEventListener("click", (e) => {
+  const button = e.target.closest("button[data-action]");
+  if (!button) return;
+  const index = Number(button.closest(".item").dataset.index);
+  const item = cart[index];
+  if (!item) return;
+  const { action } = button.dataset;
+
+  if (action === "plus") item.qty++;
+  else if (action === "minus") item.qty--;
+  else if (action === "remove") item.qty = 0;
+  if (item.qty <= 0) cart.splice(index, 1);
+  updateCart();
+
+  // Rendering replaces the buttons, so give keyboard focus back.
+  const next =
+    listCard.querySelector(
+      `.item[data-index="${index}"] [data-action="${action}"]`,
+    ) ||
+    listCard.querySelector(
+      `.item[data-index="${index}"] [data-action="remove"]`,
+    ) ||
+    cartPanel.querySelector(".btn-close");
+  next.focus();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (!cardtab.classList.contains("cardtab--show")) return;
+  if (e.key === "Escape") {
+    e.stopImmediatePropagation();
+    closeCart();
+  } else if (e.key === "Tab") {
+    const items = [...cartPanel.querySelectorAll("button, a[href]")].filter(
+      (el) => el.offsetParent !== null,
+    );
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
     }
-
-    // Update global cart
-    window.cart = savedData;
-    attachStorageEvents(); // اتوماتیک وصل رویدادها بعد از رندر
-  } else {
-    window.cart = [];
   }
-}
-
-// ===== Save Cart to localStorage =====
-function saveCartToStorage() {
-  if (window.cart) {
-    localStorage.setItem(cartKey, JSON.stringify(window.cart));
-    // آپدیت عدد روی آیکون
-    const totalQty = window.cart.reduce((sum, item) => sum + item.qty, 0);
-    shoppingCountEl.innerText = totalQty;
-  }
-}
-
-// ===== Attach Events for Plus / Minus / Remove =====
-function attachStorageEvents() {
-  document.querySelectorAll(".plus").forEach((btn) => {
-    btn.onclick = () => {
-      window.cart[btn.dataset.index].qty++;
-      renderAndSave();
-    };
-  });
-
-  document.querySelectorAll(".minus").forEach((btn) => {
-    btn.onclick = () => {
-      const i = btn.dataset.index;
-      window.cart[i].qty--;
-      if (window.cart[i].qty === 0) window.cart.splice(i, 1);
-      renderAndSave();
-    };
-  });
-
-  document.querySelectorAll(".btn-card-close").forEach((btn) => {
-    btn.onclick = () => {
-      window.cart.splice(btn.dataset.index, 1);
-      renderAndSave();
-    };
-  });
-}
-
-// ===== Render Cart & Save =====
-function renderAndSave() {
-  listCard.innerHTML = "";
-
-  window.cart.forEach((item, index) => {
-    listCard.innerHTML += `
-      <div class="item">
-        <div class="image">
-          <img src="${item.img}" class="listcard__img">
-        </div>
-        <h3 class="name">${item.title}</h3>
-        <p class="total-price">$${(item.price * item.qty).toFixed(2)}</p>
-        <div class="quantity">
-          <span class="minus" data-index="${index}">-</span>
-          <span class="quantity__text">${item.qty}</span>
-          <span class="plus" data-index="${index}">+</span>
-        </div>
-        <button class="btn-card-close" data-index="${index}">✕</button>
-      </div>
-    `;
-  });
-
-  saveCartToStorage();
-  updateTotalPrice(window.cart);
-  attachStorageEvents();
-}
-
-// ===== Hook Add to Cart Button =====
-document.querySelectorAll(".product-card__box__price__icon").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const card = btn.closest(".product-card__box");
-    const title = card.querySelector(".product-card__box__title").innerText;
-    const priceText = card.querySelector(
-      ".product-card__box__price__text",
-    ).innerText;
-    const price = parseFloat(priceText.replace("$", ""));
-    const img = card.querySelector(".product-card__box__img").src;
-
-    const exist = window.cart.find((item) => item.title === title);
-    if (exist) exist.qty++;
-    else window.cart.push({ title, price, img, qty: 1 });
-
-    renderAndSave();
-  });
 });
 
-// ===== Initialize =====
-loadCartFromStorage();
-updateTotalPrice(window.cart);
+// Product cards: one listener for all "add" icons.
+document.querySelector(".product-card").addEventListener("click", (e) => {
+  const addButton = e.target.closest(".product-card__box__price__icon");
+  if (!addButton) return;
+  const card = addButton.closest(".product-card__box");
+  const priceText = card.querySelector(
+    ".product-card__box__price__text",
+  ).textContent;
+  const photo = card.querySelector(".product-card__box__img");
+  addPlantToCart(
+    {
+      title: card.querySelector(".product-card__box__title").textContent.trim(),
+      price: parseFloat(priceText.replace("$", "")),
+      img: photo.getAttribute("src"),
+    },
+    { rect: photo.getBoundingClientRect(), scroll: true },
+  );
+});
 
-// ====total=====
-function updateTotalPrice(cartData) {
-  const total = cartData.reduce((sum, item) => sum + item.price * item.qty, 0);
+renderCart();
 
-  cartTotalPriceEl.innerText = `$${total.toFixed(2)}`;
-}
+// ===== Navigation: smooth scroll and active link =====
+const spySections = [...document.querySelectorAll("main > section")];
+let spyTops = [];
+let spyTicking = false;
+let activeNavItem = document.querySelector(".list__item--active");
 
-//scrool section
-menuListItems.forEach((menuListItem) => {
-  menuListItem.addEventListener("click", function (e) {
+menuListItems.forEach((item) => {
+  item.addEventListener("click", (e) => {
     e.preventDefault();
-    document
-      .querySelector(".list__item--active")
-      .classList.remove("list__item--active");
-    menuListItem.classList.add("list__item--active");
-
-    let sectionId = menuListItem.getAttribute("data-section");
-    let sectionOffserTop = sectionId
-      ? document.querySelector(`.${sectionId}`).offsetTop
-      : 150;
-
-    window.scrollTo({
-      top: sectionOffserTop - 150,
-      behavior: "smooth",
-    });
+    const target = item.dataset.section
+      ? document.getElementById(item.dataset.section)
+      : null;
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    else window.scrollTo({ top: 0, behavior: "smooth" });
   });
 });
 
-let scrollTicking = false;
+// Section positions are measured once (and on resize), not on every scroll.
+function measureSections() {
+  spyTops = spySections.map(
+    (section) => section.getBoundingClientRect().top + window.scrollY - 200,
+  );
+  updateActiveMenuItem();
+}
+
+function updateActiveMenuItem() {
+  let current = "";
+  spySections.forEach((section, i) => {
+    if (window.scrollY >= spyTops[i]) current = section.id;
+  });
+
+  // The services block has no id, so it counts as Home.
+  const next = [...menuListItems].find(
+    (item) => item.dataset.section === current,
+  );
+  if (!next || next === activeNavItem) return;
+  if (activeNavItem) activeNavItem.classList.remove("list__item--active");
+  next.classList.add("list__item--active");
+  activeNavItem = next;
+}
+
 window.addEventListener(
   "scroll",
   () => {
-    if (scrollTicking) return;
-    scrollTicking = true;
+    if (spyTicking) return;
+    spyTicking = true;
     requestAnimationFrame(() => {
-      scrollTicking = false;
+      spyTicking = false;
       updateActiveMenuItem();
     });
   },
   { passive: true },
 );
-
-function updateActiveMenuItem() {
-  let currentSection = "";
-
-  sections.forEach((section) => {
-    const sectionTop = section.offsetTop - 200;
-    const sectionHeight = section.offsetHeight;
-
-    if (pageYOffset >= sectionTop) {
-      currentSection = section.getAttribute("id");
-    }
-  });
-
-  menuListItems.forEach((item) => {
-    item.classList.remove("list__item--active");
-
-    const sectionName = item.getAttribute("data-section");
-
-    // 👈 اگر بالای صفحه‌ایم Home فعال شود
-    if (pageYOffset < sections[0].offsetTop - 200 && sectionName === "") {
-      item.classList.add("list__item--active");
-    }
-
-    // 👈 بقیه سکشن‌ها
-    if (sectionName === currentSection) {
-      item.classList.add("list__item--active");
-    }
-  });
-}
+window.addEventListener("resize", measureSections);
+window.addEventListener("load", measureSections);
+if (document.fonts) document.fonts.ready.then(measureSections);
+measureSections();
 
 // ===== Pause header animations when it is off screen =====
 const headerEl = document.querySelector(".header");
@@ -459,17 +498,6 @@ if (headerEl && "IntersectionObserver" in window) {
   new IntersectionObserver(([entry]) => {
     headerEl.classList.toggle("header--offscreen", !entry.isIntersecting);
   }).observe(headerEl);
-}
-
-// ===== Cart helper (shared by header and catalog) =====
-function addPlantToCart({ title, price, img }) {
-  const exist = window.cart.find((item) => item.title === title);
-
-  if (exist) exist.qty++;
-  else window.cart.push({ title, price, img, qty: 1 });
-
-  renderAndSave();
-  cardtab.classList.add("cardtab--show");
 }
 
 // ===== Catalog: See all collection =====
@@ -595,7 +623,7 @@ function createCatalogCard(plant) {
   add.setAttribute("aria-label", `Add ${plant.title} to cart`);
   add.textContent = "+";
   add.addEventListener("click", () => {
-    addPlantToCart(plant);
+    addPlantToCart(plant, { rect: img.getBoundingClientRect() });
     add.classList.add("catalog-card__add--done");
     setTimeout(() => add.classList.remove("catalog-card__add--done"), 900);
   });
@@ -647,11 +675,7 @@ function closeCatalog() {
 openCatalogBtn.addEventListener("click", openCatalog);
 
 // Warm up cards and images while the browser is idle, so opening is instant.
-const warmCatalog = () => {
-  PLANTS.forEach(createCatalogCard);
-  catalogGrid.replaceChildren(...PLANTS.map(createCatalogCard));
-  catalogGrid.replaceChildren();
-};
+const warmCatalog = () => PLANTS.forEach(createCatalogCard);
 if ("requestIdleCallback" in window)
   requestIdleCallback(warmCatalog, { timeout: 3000 });
 else setTimeout(warmCatalog, 1500);
