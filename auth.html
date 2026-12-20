@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log in – Daunku</title>
+    <meta
+      name="description"
+      content="Log in or create your Daunku account to shop indoor plants."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#26344a" />
+    <link rel="icon" type="image/png" href="./images/tabler_plant-2.png" />
+    <!-- start loading the background and the two main fonts early -->
+    <link
+      rel="preload"
+      as="image"
+      href="./images/auth-bg.svg"
+      type="image/svg+xml"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff"
+      href="./fonts/WorkSans-Regular.woff"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff"
+      href="./fonts/WorkSans-Bold.woff"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles/reset.css" />
+    <link rel="stylesheet" href="styles/fonts.css" />
+    <link rel="stylesheet" href="styles/auth.css" />
+    <script>
+      // Set the mode before the first paint, so the panels never slide on load.
+      document.documentElement.dataset.mode =
+        location.hash === "#signup" ? "signup" : "login";
+    </script>
+  </head>
+  <body class="auth-page">
+    <!-- top bar: back link and brand -->
+    <header class="auth-top">
+      <a href="index.html" class="auth-back">
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M5 12h14M5 12l6 6M5 12l6-6" />
+        </svg>
+        Back to home
+      </a>
+      <a href="index.html" class="auth-brand">
+        <img src="./images/tabler_plant-2.png" alt="" width="34" height="34" />
+        <span class="auth-brand__title">Daunku</span>
+      </a>
+    </header>
+
+    <!--
+      The card has two halves that slide past each other:
+      the text half (left or right) and the form half (the opposite side).
+      <html data-mode="login|signup"> decides which one is visible.
+    -->
+    <main class="auth-main">
+      <div class="auth__card">
+        <section class="auth__info auth__info--signup">
+          <p class="auth__info-title">Let’s Get Started</p>
+          <p class="auth__info-text">
+            Join Daunku and bring more green into your home.
+          </p>
+          <a class="auth__ghost" href="#login">Log in</a>
+        </section>
+        <section class="auth__info auth__info--login">
+          <p class="auth__info-title">Welcome Back</p>
+          <p class="auth__info-text">
+            Log in and keep choosing the plants your home deserves.
+          </p>
+          <a class="auth__ghost" href="#signup">Create account</a>
+        </section>
+        <!-- form half: holds both forms, only the active one is visible -->
+        <div class="auth__panel">
+          <!-- sign up form -->
+          <form
+            class="auth__form auth__form--signup"
+            data-form="signup"
+            method="post"
+            aria-labelledby="auth-signup-title"
+            novalidate
+          >
+            <h1 class="auth__title" id="auth-signup-title">Sign up</h1>
+            <div class="auth__body">
+              <div class="auth__fields">
+                <div class="auth__field">
+                  <input
+                    class="auth__input"
+                    id="signup-name"
+                    name="name"
+                    type="text"
+                    placeholder=" "
+                    autocomplete="name"
+                    aria-describedby="signup-name-error"
+                    required
+                  />
+                  <label class="auth__label" for="signup-name">Your name</label>
+                  <p class="auth__error" id="signup-name-error"></p>
+                </div>
+                <div class="auth__field">
+                  <input
+                    class="auth__input"
+                    id="signup-email"
+                    name="email"
+                    type="email"
+                    placeholder=" "
+                    autocomplete="email"
+                    inputmode="email"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    aria-describedby="signup-email-error"
+                    required
+                  />
+                  <label class="auth__label" for="signup-email"
+                    >Your email</label
+                  >
+                  <p class="auth__error" id="signup-email-error"></p>
+                </div>
+                <div class="auth__field">
+                  <input
+                    class="auth__input auth__input--password"
+                    id="signup-password"
+                    name="password"
+                    type="password"
+                    placeholder=" "
+                    autocomplete="new-password"
+                    aria-describedby="signup-password-error"
+                    required
+                  />
+                  <label class="auth__label" for="signup-password"
+                    >Create password</label
+                  >
+                  <button
+                    type="button"
+                    class="auth__eye"
+                    data-toggle-password
+                    aria-label="Show password"
+                    aria-pressed="false"
+                  >
+                    <svg
+                      class="auth__eye-on"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0" />
+                      <path
+                        d="M21 12c-2.4 4-5.4 6-9 6c-3.6 0-6.6-2-9-6c2.4-4 5.4-6 9-6c3.6 0 6.6 2 9 6"
+                      />
+                    </svg>
+                    <svg
+                      class="auth__eye-off"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M10.585 10.587a2 2 0 0 0 2.829 2.828" />
+                      <path
+                        d="M16.681 16.673a8.717 8.717 0 0 1-4.681 1.327c-3.6 0-6.6-2-9-6c1.272-2.12 2.712-3.678 4.32-4.674m2.86-1.146a9.055 9.055 0 0 1 1.82-.18c3.6 0 6.6 2 9 6c-.666 1.11-1.379 2.067-2.138 2.87"
+                      />
+                      <path d="M3 3l18 18" />
+                    </svg>
+                  </button>
+                  <p class="auth__error" id="signup-password-error"></p>
+                </div>
+                <div class="auth__field">
+                  <input
+                    class="auth__input auth__input--password"
+                    id="signup-confirm"
+                    name="confirm"
+                    type="password"
+                    placeholder=" "
+                    autocomplete="new-password"
+                    aria-describedby="signup-confirm-error"
+                    required
+                  />
+                  <label class="auth__label" for="signup-confirm"
+                    >Repeat password</label
+                  >
+                  <button
+                    type="button"
+                    class="auth__eye"
+                    data-toggle-password
+                    aria-label="Show password"
+                    aria-pressed="false"
+                  >
+                    <svg
+                      class="auth__eye-on"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0" />
+                      <path
+                        d="M21 12c-2.4 4-5.4 6-9 6c-3.6 0-6.6-2-9-6c2.4-4 5.4-6 9-6c3.6 0 6.6 2 9 6"
+                      />
+                    </svg>
+                    <svg
+                      class="auth__eye-off"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M10.585 10.587a2 2 0 0 0 2.829 2.828" />
+                      <path
+                        d="M16.681 16.673a8.717 8.717 0 0 1-4.681 1.327c-3.6 0-6.6-2-9-6c1.272-2.12 2.712-3.678 4.32-4.674m2.86-1.146a9.055 9.055 0 0 1 1.82-.18c3.6 0 6.6 2 9 6c-.666 1.11-1.379 2.067-2.138 2.87"
+                      />
+                      <path d="M3 3l18 18" />
+                    </svg>
+                  </button>
+                  <p class="auth__error" id="signup-confirm-error"></p>
+                </div>
+                <button class="auth__submit" type="submit">Sign up</button>
+                <p class="auth__switch">
+                  Already a member?
+                  <a class="auth__link" href="#login">Log in here</a>
+                </p>
+                <p class="auth__status" role="status"></p>
+              </div>
+              <div class="auth__or" aria-hidden="true"><span>OR</span></div>
+              <div class="auth__social">
+                <button
+                  type="button"
+                  class="auth__social-btn"
+                  data-auth-social="Facebook"
+                  aria-label="Continue with Facebook"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M7 10v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3V3h-3a5 5 0 0 0-5 5v2z"
+                    />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="auth__social-btn"
+                  data-auth-social="X"
+                  aria-label="Continue with X"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M4 4l11.733 16h4.267l-11.733-16z" />
+                    <path d="M4 20l6.768-6.768m2.46-2.46l6.772-6.772" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="auth__social-btn"
+                  data-auth-social="Google"
+                  aria-label="Continue with Google"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M20.945 11a9 9 0 1 1-3.284-5.997l-2.655 2.392a5.5 5.5 0 1 0 2.119 6.605h-4.125v-3h7.945z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </form>
+          <!-- log in form -->
+          <form
+            class="auth__form auth__form--login"
+            data-form="login"
+            method="post"
+            aria-labelledby="auth-login-title"
+            novalidate
+          >
+            <h1 class="auth__title" id="auth-login-title">Log in</h1>
+            <div class="auth__body">
+              <div class="auth__fields">
+                <div class="auth__field">
+                  <input
+                    class="auth__input"
+                    id="login-email"
+                    name="email"
+                    type="email"
+                    placeholder=" "
+                    autocomplete="email"
+                    inputmode="email"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    aria-describedby="login-email-error"
+                    required
+                  />
+                  <label class="auth__label" for="login-email"
+                    >Your email</label
+                  >
+                  <p class="auth__error" id="login-email-error"></p>
+                </div>
+                <div class="auth__field">
+                  <input
+                    class="auth__input auth__input--password"
+                    id="login-password"
+                    name="password"
+                    type="password"
+                    placeholder=" "
+                    autocomplete="current-password"
+                    aria-describedby="login-password-error"
+                    required
+                  />
+                  <label class="auth__label" for="login-password"
+                    >Password</label
+                  >
+                  <button
+                    type="button"
+                    class="auth__eye"
+                    data-toggle-password
+                    aria-label="Show password"
+                    aria-pressed="false"
+                  >
+                    <svg
+                      class="auth__eye-on"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0" />
+                      <path
+                        d="M21 12c-2.4 4-5.4 6-9 6c-3.6 0-6.6-2-9-6c2.4-4 5.4-6 9-6c3.6 0 6.6 2 9 6"
+                      />
+                    </svg>
+                    <svg
+                      class="auth__eye-off"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M10.585 10.587a2 2 0 0 0 2.829 2.828" />
+                      <path
+                        d="M16.681 16.673a8.717 8.717 0 0 1-4.681 1.327c-3.6 0-6.6-2-9-6c1.272-2.12 2.712-3.678 4.32-4.674m2.86-1.146a9.055 9.055 0 0 1 1.82-.18c3.6 0 6.6 2 9 6c-.666 1.11-1.379 2.067-2.138 2.87"
+                      />
+                      <path d="M3 3l18 18" />
+                    </svg>
+                  </button>
+                  <p class="auth__error" id="login-password-error"></p>
+                </div>
+                <button class="auth__submit" type="submit">Log in</button>
+                <p class="auth__switch">
+                  New to Daunku?
+                  <a class="auth__link" href="#signup">Sign up here</a>
+                </p>
+                <p class="auth__status" role="status"></p>
+              </div>
+              <div class="auth__or" aria-hidden="true"><span>OR</span></div>
+              <div class="auth__social">
+                <button
+                  type="button"
+                  class="auth__social-btn"
+                  data-auth-social="Facebook"
+                  aria-label="Continue with Facebook"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M7 10v4h3v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3V3h-3a5 5 0 0 0-5 5v2z"
+                    />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="auth__social-btn"
+                  data-auth-social="X"
+                  aria-label="Continue with X"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M4 4l11.733 16h4.267l-11.733-16z" />
+                    <path d="M4 20l6.768-6.768m2.46-2.46l6.772-6.772" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="auth__social-btn"
+                  data-auth-social="Google"
+                  aria-label="Continue with Google"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M20.945 11a9 9 0 1 1-3.284-5.997l-2.655 2.392a5.5 5.5 0 1 0 2.119 6.605h-4.125v-3h7.945z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <script src="./script/auth.js"></script>
+  </body>
+</html>

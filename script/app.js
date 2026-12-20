@@ -55,12 +55,6 @@ featuredAdd.addEventListener("click", () => {
   );
 });
 
-// ===== Header: signup note =====
-const signupNote = document.querySelector(".signup-note");
-document.querySelectorAll(".js-signup").forEach((btn) => {
-  btn.addEventListener("click", () => signupNote.showModal());
-});
-
 // ===== Header: search products =====
 const searchForm = document.querySelector(".header-content-box");
 const searchInput = document.querySelector(".header-content-box__input");

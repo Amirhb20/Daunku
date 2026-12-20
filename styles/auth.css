@@ -1,0 +1,612 @@
+/*
+
+-- Auth page: sign up / log in
+
+*/
+:root {
+  --primary-color: #fff;
+  --text-color: #081323;
+  --gradint-color: linear-gradient(90deg, #2af598 0%, #009efd 100%);
+  --mint: #7dffc4;
+  --auth-line: rgba(255, 255, 255, 0.35);
+  --glass-border: rgba(255, 255, 255, 0.33);
+}
+html {
+  font-size: 10px;
+  box-sizing: border-box;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+button,
+input {
+  font: inherit;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  touch-action: manipulation;
+}
+
+/*
+----------
+page shell
+----------
+*/
+.auth-page {
+  display: flex;
+  flex-direction: column;
+  /* one screen tall: the card shrinks to fit, so the page does not scroll */
+  height: 100vh;
+  height: 100dvh;
+  padding: 1.6rem 2.4rem;
+  font-family: "worksans";
+  font-size: 1.6rem;
+  line-height: 1.5;
+  color: var(--primary-color);
+  background: #26344a;
+}
+.auth-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(8, 19, 35, 0.5) 0%,
+      rgba(8, 19, 35, 0.2) 40%,
+      rgba(8, 19, 35, 0.4) 100%
+    ),
+    /* SVG is vector art, so "cover" never makes it blurry */
+    url("../images/auth-bg.svg") center / cover no-repeat;
+}
+.auth-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  width: min(120rem, 100%);
+  margin: 0 auto;
+}
+.auth-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.1rem 2.2rem 1.1rem 1.4rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 10rem;
+  background: rgba(8, 19, 35, 0.4);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font: 1.5rem "worksans SemiBold";
+  white-space: nowrap;
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
+}
+.auth-back svg {
+  transition: transform 0.25s ease;
+}
+.auth-back:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .auth-back:hover {
+    background: rgba(8, 19, 35, 0.6);
+  }
+  .auth-back:hover svg {
+    transform: translateX(-0.4rem);
+  }
+}
+.auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.auth-brand__title {
+  font: 2.4rem "Inter";
+}
+.auth-main {
+  flex: 1;
+  min-height: 0; /* lets the card shrink instead of pushing the page */
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  padding: 1.6rem 0;
+}
+:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+
+/*
+--------
+the card
+--------
+*/
+.auth__card {
+  position: relative;
+  width: min(98rem, 100%);
+  height: 66rem;
+  max-height: 100%; /* never taller than the screen */
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 3.2rem;
+  background: rgba(40, 52, 68, 0.1);
+  /* the only blur layer; the halves inside stay cheap to animate */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 3rem 8rem rgba(8, 19, 35, 0.4);
+  animation: card-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(2rem) scale(0.98);
+  }
+}
+
+/* two halves: the text half and the form half slide past each other */
+.auth__info,
+.auth__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+}
+.auth__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+  padding: 0 5rem;
+  background: rgba(40, 52, 68, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    visibility 0s linear 0.35s;
+}
+.auth__info--signup {
+  left: 0;
+}
+.auth__info--login {
+  right: 0;
+}
+[data-mode="signup"] .auth__info--signup,
+[data-mode="login"] .auth__info--login {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0.3s, 0s;
+}
+.auth__info-title {
+  font-family: "worksans Bold";
+  font-size: clamp(3.6rem, 4vw, 4.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.auth__info-text {
+  max-width: 36rem;
+  font-size: 1.8rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+}
+.auth__ghost {
+  align-self: flex-start;
+  margin-top: 1rem;
+  padding: 1.3rem 2.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 10rem;
+  background: rgba(255, 255, 255, 0.12);
+  font: 1.5rem "worksans SemiBold";
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
+}
+.auth__ghost:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .auth__ghost:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: translateY(-2px);
+  }
+}
+.auth__panel {
+  left: 0;
+  display: grid;
+  padding: clamp(2.4rem, 5vh, 4.4rem) 4.4rem;
+  overflow-y: auto; /* scroll inside the card, not the page */
+  overscroll-behavior: contain;
+  background: rgba(40, 52, 68, 0.68);
+  transform: translate3d(100%, 0, 0);
+  transition: transform 0.7s cubic-bezier(0.77, 0, 0.18, 1);
+}
+[data-mode="login"] .auth__panel {
+  transform: none;
+}
+
+/*
+-----
+forms
+-----
+*/
+.auth__form {
+  grid-area: 1 / 1;
+  margin-block: auto; /* centres safely: top stays reachable when the form is tall */
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+[data-mode="signup"] .auth__form--signup,
+[data-mode="login"] .auth__form--login {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0.3s, 0s;
+}
+.auth__title {
+  margin-bottom: 1.6rem;
+  font-family: "worksans Bold";
+  font-size: 3rem;
+}
+.auth__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 2.4rem;
+  align-items: stretch;
+}
+.auth__field {
+  --field-top: 1.8rem; /* space above the input, holds the floating label */
+  --input-pad: 0.8rem;
+  position: relative;
+  padding-top: var(--field-top);
+}
+.auth__input {
+  width: 100%;
+  padding: var(--input-pad) 0 calc(var(--input-pad) + 0.1rem);
+  border: none;
+  border-bottom: 1px solid var(--auth-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--primary-color);
+  font: 1.5rem "worksans";
+  transition: border-color 0.25s ease;
+}
+.auth__input--password {
+  padding-right: 3.6rem;
+}
+.auth__input:focus {
+  border-bottom-color: var(--mint);
+  box-shadow: 0 1px 0 var(--mint);
+}
+.auth__input:focus-visible {
+  outline: none;
+}
+.auth__input[aria-invalid="true"] {
+  border-bottom-color: #ff8a94;
+  box-shadow: 0 1px 0 #ff8a94;
+}
+.auth__label {
+  position: absolute;
+  top: calc(var(--field-top) + var(--input-pad) + 0.1rem);
+  left: 0;
+  font-size: 1.4rem;
+  color: rgba(255, 255, 255, 0.78);
+  pointer-events: none;
+  transform-origin: left top;
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+/* label floats up when the field is focused or filled */
+.auth__input:focus + .auth__label,
+.auth__input:not(:placeholder-shown) + .auth__label {
+  transform: translateY(calc(-1 * (var(--field-top) + 0.4rem))) scale(0.82);
+  color: var(--mint);
+}
+/* own rule: an unknown selector in a list would drop the whole list */
+.auth__input:-webkit-autofill + .auth__label {
+  transform: translateY(calc(-1 * (var(--field-top) + 0.4rem))) scale(0.82);
+  color: var(--mint);
+}
+.auth__input:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+  transition: background-color 9999s ease-in-out 0s;
+}
+.auth__eye {
+  position: absolute;
+  top: calc(var(--field-top) + 0.4rem);
+  right: -0.6rem;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+@media (hover: hover) {
+  .auth__eye:hover {
+    color: var(--mint);
+  }
+}
+.auth__eye svg {
+  width: 2rem;
+  height: 2rem;
+}
+.auth__eye-off,
+.auth__eye[aria-pressed="true"] .auth__eye-on {
+  display: none;
+}
+.auth__eye[aria-pressed="true"] .auth__eye-off {
+  display: block;
+}
+.auth__error {
+  min-height: 1.6rem;
+  margin-top: 0.2rem;
+  font-size: 1.2rem;
+  color: #ff9aa2;
+}
+.auth__submit {
+  width: 100%;
+  margin-top: 1.2rem;
+  padding: 1.3rem 0;
+  border: none;
+  border-radius: 10rem;
+  background: var(--gradint-color);
+  color: var(--text-color);
+  font: 1.6rem "worksans SemiBold";
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+@media (hover: hover) {
+  .auth__submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.8rem 2.4rem rgba(20, 208, 192, 0.35);
+  }
+}
+.auth__submit:active {
+  transform: scale(0.98);
+  box-shadow: none;
+}
+.auth__switch {
+  margin-top: 1.4rem;
+  text-align: center;
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+.auth__link {
+  margin-left: 0.4rem;
+  color: var(--mint);
+  font-family: "worksans SemiBold";
+}
+@media (hover: hover) {
+  .auth__link:hover {
+    text-decoration: underline;
+  }
+}
+.auth__status {
+  margin-top: 0.8rem;
+  text-align: center;
+  font-size: 1.3rem;
+  color: var(--mint);
+}
+.auth__or {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  font: 1.4rem "worksans SemiBold";
+  color: rgba(255, 255, 255, 0.85);
+}
+.auth__or::before,
+.auth__or::after {
+  content: "";
+  flex: 1;
+  width: 1px;
+  background: var(--auth-line);
+}
+.auth__social {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.6rem;
+}
+.auth__social-btn {
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: var(--text-color);
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.auth__social-btn svg {
+  width: 2rem;
+  height: 2rem;
+}
+@media (hover: hover) {
+  .auth__social-btn:hover {
+    color: var(--primary-color);
+    transform: translateY(-3px) scale(1.08);
+    box-shadow:
+      0 0.8rem 2rem rgba(8, 19, 35, 0.35),
+      0 0 0 0.5rem rgba(255, 255, 255, 0.2);
+  }
+  .auth__social-btn[data-auth-social="Facebook"]:hover {
+    background: #1877f2;
+  }
+  .auth__social-btn[data-auth-social="X"]:hover {
+    background: #000;
+  }
+  .auth__social-btn[data-auth-social="Google"]:hover {
+    background: #ea4335;
+  }
+}
+.auth__social-btn:focus-visible {
+  box-shadow: 0 0 0 0.5rem rgba(125, 255, 196, 0.35);
+}
+.auth__social-btn:active {
+  transform: scale(0.94);
+  box-shadow: none;
+}
+
+/*
+----------
+responsive
+----------
+*/
+@media screen and (max-width: 992px) {
+  .auth__card {
+    height: 76rem; /* still capped by max-height: 100% */
+  }
+  .auth__panel {
+    padding: 4rem 3rem;
+  }
+  .auth__info {
+    padding: 0 3rem;
+  }
+  .auth__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+  .auth__or {
+    flex-direction: row;
+  }
+  .auth__or::before,
+  .auth__or::after {
+    width: auto;
+    height: 1px;
+  }
+  .auth__social {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+@media screen and (max-width: 768px) {
+  .auth-page {
+    height: auto;
+    min-height: 100dvh;
+    padding: 1.2rem 1.6rem;
+  }
+  .auth-main {
+    padding: 1.2rem 0 0;
+    align-items: start;
+  }
+  .auth__card {
+    height: auto;
+    max-height: none;
+    border-radius: 2.4rem;
+  }
+  .auth__info {
+    display: none;
+  }
+  .auth__panel,
+  [data-mode="login"] .auth__panel {
+    position: relative;
+    width: 100%;
+    padding: 3.2rem 2.4rem 2.8rem;
+    transform: none;
+    transition: none;
+  }
+  .auth__form {
+    display: none;
+    transition: none;
+  }
+  [data-mode="signup"] .auth__form--signup,
+  [data-mode="login"] .auth__form--login {
+    display: block;
+  }
+}
+@media screen and (max-width: 420px) {
+  .auth-page {
+    padding: 1.2rem;
+  }
+  .auth-back {
+    padding: 1rem 1.6rem 1rem 1.2rem;
+    font-size: 1.4rem;
+  }
+  .auth-brand__title {
+    font-size: 2.1rem;
+  }
+  .auth__panel,
+  [data-mode="login"] .auth__panel {
+    padding: 2.8rem 2rem 2.4rem;
+  }
+}
+/*
+-------------------------
+compact: phones and short screens
+-------------------------
+*/
+@media screen and (max-width: 768px), screen and (max-height: 760px) {
+  .auth__field {
+    --field-top: 1.3rem;
+    --input-pad: 0.6rem;
+  }
+  .auth__title {
+    margin-bottom: 0.8rem;
+    font-size: 2.6rem;
+  }
+  .auth__error {
+    min-height: 1.4rem;
+    font-size: 1.15rem;
+  }
+  .auth__submit {
+    margin-top: 0.6rem;
+    padding: 1.1rem 0;
+  }
+  .auth__switch {
+    margin-top: 1rem;
+  }
+  .auth__status {
+    margin-top: 0.4rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth__card {
+    animation: none;
+  }
+  .auth__info,
+  .auth__panel,
+  .auth__form,
+  .auth__label,
+  .auth__submit,
+  .auth__ghost,
+  .auth__social-btn,
+  .auth-back,
+  .auth-back svg {
+    transition: none;
+  }
+  .auth__social-btn:hover {
+    transform: none;
+  }
+}
